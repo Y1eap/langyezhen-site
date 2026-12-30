@@ -483,10 +483,10 @@ dialog{border:1px solid #ffffff20;background:#121216;box-shadow:0 30px 110px #00
 @media(prefers-reduced-motion:reduce) and (min-width:761px){.academy .scene-foot{display:grid}}
 
 /* The platform and the workshop share one typographic lockup. */
-.academy .intro-copy #main-title{font-size:clamp(39px,min(5.13vw,8.85svh),83px);margin:.46em 0 0 -.035em;line-height:1.12;letter-spacing:-.047em;white-space:nowrap}
+.academy .intro-copy #main-title{font-size:clamp(39px,min(5.13vw,8.85svh),83px);margin:.46em 0 0 -.035em;line-height:1.12;letter-spacing:-.047em;white-space:nowrap;text-align:center;display:grid;grid-template-columns:1fr;justify-items:center}
 .academy #main-title b{font-weight:735;display:block}
-.academy .intro-copy #main-title span{display:flex;align-items:center;font-size:1.38em;letter-spacing:-.037em;gap:.2em;line-height:1.15;padding:.052em 0 .065em;color:transparent;-webkit-text-fill-color:transparent}
-.academy #main-title i{font:300 .85em/1 "Segoe UI Light","Helvetica Neue",Arial,sans-serif;color:#b3a0f7;-webkit-text-fill-color:currentColor;letter-spacing:-.02em}
+.academy .intro-copy #main-title span{display:block;font-size:1.38em;letter-spacing:-.037em;line-height:1.1;padding:0 .025em .06em 0;color:transparent;-webkit-text-fill-color:transparent}
+.academy #main-title i{font:300 .71em/.93 "Segoe UI Light","Helvetica Neue",Arial,sans-serif;text-align:center;color:#bdaeff;-webkit-text-fill-color:currentColor;letter-spacing:normal;display:block;margin:.075em auto .16em}
 .intro-copy .tutor-sign{white-space:nowrap}
 .hero-course{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:540;color:#e2daff}
 .hero-course svg{width:16px;height:16px;transition:transform .24s}
@@ -506,7 +506,8 @@ dialog{border:1px solid #ffffff20;background:#121216;box-shadow:0 30px 110px #00
 }
 @media(max-width:760px) and (min-height:561px),(max-width:760px) and (orientation:portrait){
  .academy .intro-copy #main-title{font-size:clamp(30px,10.3vw,61px);margin:.53em auto 0}
- .academy .intro-copy #main-title span{font-size:1.31em;justify-content:center}
+ .academy .intro-copy #main-title span{font-size:1.31em}
+ .academy #main-title i{font-size:.78em;margin:.08em auto .17em}
  .intro-copy .blurb{font-size:clamp(11px,3.27vw,16px);line-height:1.84}
  .intro-copy .actions{gap:clamp(15px,5.3vw,27px)}
  .intro-copy .btn{padding-inline:15px}
@@ -536,3 +537,16 @@ dialog{border:1px solid #ffffff20;background:#121216;box-shadow:0 30px 110px #00
 #client-status{color:#d5d5df;font-size:15px;line-height:1.75;text-wrap:balance;margin:21px 0;border-top:1px solid #ffffff18;padding-top:18px}
 #client-info .btn{width:100%;display:flex;justify-content:center;margin-top:10px}
 #client-info .btn[hidden]{display:none}
+
+@media(orientation:landscape) and (max-height:460px) and (max-width:1024px) {
+ .academy #home{min-height:max(355px,100svh);padding-block:calc(var(--nav) + 10px) 20px}
+ .academy .intro-copy #main-title{font-size:clamp(25px,min(4.5vw,8.7svh),40px);margin-top:.35em}
+ .academy .intro-copy #main-title span{line-height:1.02;font-size:1.26em}
+ .academy .intro-copy #main-title i{margin:.02em 0 .12em}
+ .academy .intro-copy .blurb{margin-top:10px;font-size:clamp(10px,1.54vw,13px)}
+ .academy .intro-copy .actions{gap:14px;margin-top:12px}
+ .academy .intro-copy .btn{font-size:12px;min-height:37px;padding:0 14px}
+ .academy .intro-copy .hero-course,.academy .intro-copy .play-link{font-size:12px}
+ .academy #render{width:min(57vw,121svh);left:73%;top:55%}
+ .academy .scene-foot{display:none}
+}
