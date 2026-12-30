@@ -11,18 +11,50 @@
 #shutter.out{pointer-events:none}
 #shutter.out #skip-opening{opacity:0}
 
+/* The first frame remains legible while the deferred renderer starts. */
+@media(prefers-reduced-motion:no-preference){
+ html[data-opening="09"] #shutter:not(.playing) .intro-stage{background:radial-gradient(ellipse 47% 48% at center,#342661,#070610);display:grid;place-items:center}
+ html[data-opening="09"] #shutter:not(.playing) .intro-stage:after{content:"朗夜帧";color:#f3f0ff;letter-spacing:.138em;padding-left:.138em;font:700 min(16.11svh,10.36vw)/1 "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+ html[data-opening="09"] #shutter.playing{animation-name:release-gravity}
+ html[data-opening="09"] #skip-opening{transition:opacity .2s,color .18s,background .18s}
+}
+@media(max-aspect-ratio:39/50){
+ html[data-opening="09"] #shutter:not(.playing) .intro-stage:after{font-size:17.21vw}
+}
+@keyframes release-gravity{to{visibility:hidden;pointer-events:none}}
+
 /* The film and the live mark share a centre in their last frames. */
 .alloy-plate{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#060609;contain:strict}
 .alloy-plate video.ly-ident{inset:auto;left:0;top:0;max-width:none;max-height:none;will-change:transform;transform-origin:50% 50%;user-select:none}
 @media(prefers-reduced-motion:no-preference){
  html[data-opening=o] #shutter:not(.playing) .intro-stage{background:#060609 url(assets/alloy-wide.webp) center/cover no-repeat}
- html[data-opening=o] .academy:has(#shutter.playing) #main-title{opacity:var(--arrival,0);transform:translate3d(0,calc((1 - var(--arrival,0))*20px),0)}
- html[data-opening=o] .academy:has(#shutter.playing) .intro-copy .blurb{opacity:var(--byline,0);transform:translate3d(0,calc((1 - var(--byline,0))*16px),0)}
- html[data-opening=o] .academy:has(#shutter.playing) .intro-copy .actions{opacity:var(--controls,0);transform:translate3d(0,calc((1 - var(--controls,0))*12px),0)}
- html[data-opening=o] .academy:has(#shutter.playing) #mast,html[data-opening=o] .academy:has(#shutter.playing) .scene-foot{opacity:var(--controls,0)}
+ html:is([data-opening=o],[data-opening="09"]) .academy:has(#shutter.playing) #main-title{opacity:var(--arrival,0);transform:translate3d(0,calc((1 - var(--arrival,0))*20px),0)}
+ html:is([data-opening=o],[data-opening="09"]) .academy:has(#shutter.playing) .intro-copy .blurb{opacity:var(--byline,0);transform:translate3d(0,calc((1 - var(--byline,0))*16px),0)}
+ html:is([data-opening=o],[data-opening="09"]) .academy:has(#shutter.playing) .intro-copy .actions{opacity:var(--controls,0);transform:translate3d(0,calc((1 - var(--controls,0))*12px),0)}
+ html:is([data-opening=o],[data-opening="09"]) .academy:has(#shutter.playing) #mast,html:is([data-opening=o],[data-opening="09"]) .academy:has(#shutter.playing) .scene-foot{opacity:var(--controls,0)}
 }
 @media(prefers-reduced-motion:no-preference) and (max-aspect-ratio:39/50){
  html[data-opening=o] #shutter:not(.playing) .intro-stage{background-image:url(assets/alloy-portrait.webp)}
 }
 .metal-reflection{position:absolute;pointer-events:none;opacity:0;mix-blend-mode:screen;mask-image:radial-gradient(closest-side,#000 75%,#000c 94%,transparent);
  background:linear-gradient(110deg,transparent calc(var(--line) - 13%),#c5baff38 calc(var(--line) - 4%),#fefaffd6 var(--line),#eadfff69 calc(var(--line) + 5%),#c2acff26 calc(var(--line) + 10%),transparent calc(var(--line) + 18%))}
+
+.cut-plate{position:absolute;inset:0;display:block;overflow:hidden;background:#07070b;pointer-events:none;contain:strict}
+.cut-plate video.ly-ident{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform;transform-origin:center center}
+
+/* Available just on explicit review links. */
+.take-review{position:fixed;z-index:8200;display:flex;align-items:center;justify-content:center;gap:2px;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));border:1px solid #eee6ff3b;background:#17151fec;box-shadow:0 8px 48px #0009;border-radius:40px;padding:6px;white-space:nowrap;backdrop-filter:blur(18px);font:530 13px/1.2 "PingFang SC","Microsoft YaHei",sans-serif;color:#eeeaff;max-width:calc(100% - 12px)}
+.take-review[hidden],html[data-opening] .take-review{display:none}
+.take-review button,.take-review a{border:0;margin:0;appearance:none;font:inherit;text-decoration:none;color:inherit;display:flex;gap:8px;align-items:center;justify-content:center;border-radius:23px;padding:0 10px;min-width:36px;min-height:36px;cursor:pointer;background:transparent}
+.take-review .back{background:#eeeafa;color:#1d192c;padding-inline:16px}
+.take-review .repeat{min-width:114px}
+.take-review svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.take-review .mark[aria-pressed=true] svg{fill:#cdb7ff;color:#cdb7ff}
+.take-review button:hover{background:#68508a52}
+.take-review button:disabled{opacity:.25}
+.take-review :focus-visible{outline:2px solid #d5c5ff}
+@media(max-width:460px){.take-review{font-size:12px;gap:1px;padding:4px}.take-review button,.take-review a{min-width:32px;padding:0 7px;gap:5px}.take-review .back{padding:0 12px}.take-review .repeat{min-width:99px}}
+
+
+.academy:has(.take-review:not([hidden])) .scene-foot .scroll-next{visibility:hidden}
+@media(max-width:780px){.academy:has(.take-review:not([hidden])) .scene-foot{visibility:hidden}}

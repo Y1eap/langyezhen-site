@@ -7,38 +7,48 @@
   <meta name="robots" content="noindex">
   <title>朗夜帧 · 开场选片</title>
   <link rel="icon" href="assets/compact/emblem.webp">
-  <link rel="stylesheet" href="shutter.css?v=alloy1">
-  <link rel="stylesheet" href="openings.css?v=alloy1">
-  <script src="shutter.js?v=alloy1" defer></script>
-  <script src="openings.js?v=alloy1" defer></script>
+  <link rel="stylesheet" href="shutter.css?v=stardust1">
+  <link rel="stylesheet" href="openings.css?v=cuts1">
+  <script src="premieres.js?v=stardust1" defer></script>
+  <script src="shutter.js?v=stardust1" defer></script>
+  <script src="openings.js?v=stardust1" defer></script>
 </head>
 <body>
+<svg class="glyphs" aria-hidden="true"><defs>
+  <symbol id="favorite" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="m6 18 12-12M6 6h12v12"/></symbol>
+</defs></svg>
 <header>
   <a class="logo" href="index.html"><img src="assets/emblem.webp" width="40" height="40" alt="">朗夜帧</a>
   <span class="tag">开场选片</span>
   <nav>
-    <button id="all" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h14M3 10h9M3 15h6M14 13l7 4-7 4Z"/></svg><span>连播本组</span></button>
-    <a id="launch" href="index.html?intro=o" target="_blank" rel="noopener"><span>首页试看</span><svg viewBox="0 0 24 24"><path d="m6 18 12-12M6 6h12v12"/></svg></a>
+    <button id="all" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h17M3 11h11M3 17h7M15 14l6 4-6 4Z"/></svg><span>连播本组</span></button>
+    <a id="launch" href="index.html?intro=09&amp;review=1" target="_blank" rel="noopener"><span>首页试看</span><svg><use href="#arrow"/></svg></a>
   </nav>
 </header>
 <main>
   <section class="viewer" aria-label="开场播放器">
     <div class="media" id="media">
       <button id="screening" aria-label="播放开场">
-        <img src="assets/show-landing.jpg" width="1280" height="720" alt="朗夜帧 · AI 一体化剪辑平台 × AI 实战课">
+        <img id="still" src="assets/show-landing.jpg" width="1280" height="720" alt="朗夜帧 · AI 一体化剪辑平台 × AI 实战课">
         <span id="ident"></span>
+        <span id="buffering" hidden>正在加载镜头…</span>
       </button>
       <div class="controls">
+        <button id="prev" aria-label="上一版"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg></button>
         <button id="play" aria-label="播放"><svg viewBox="0 0 24 24"><path id="action" d="M6 4 20 12 6 20Z"/></svg></button>
+        <button id="next" aria-label="下一版"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
         <span id="elapsed">0.00</span>
         <input type="range" id="seek" aria-label="定位到开场中的任意一帧" min="0" max="1000" step="1" value="0">
-        <span id="duration">2.80</span>
+        <span id="duration">3.05</span>
         <button id="speed" aria-label="切换到半速播放">1×</button>
+        <button id="aspect" aria-label="切换为竖屏" title="切换横竖屏" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M11 18.5h2"/></svg></button>
         <button id="large" aria-label="全屏观看"><svg viewBox="0 0 24 24"><path d="M5 10V5h5m4 0h5v5m0 4v5h-5m-4 0H5v-5"/></svg></button>
       </div>
     </div>
-    <div class="description" aria-live="polite">
-      <h1><span id="badge">O</span><span id="title">合帧</span></h1>
+    <div class="description">
+      <div class="info"><h1 aria-live="polite"><span id="badge">09</span><span id="title">星尘引力</span></h1>
+      <button id="save" aria-pressed="false"><svg><use href="#favorite"/></svg><span>收藏</span></button></div>
       <p id="description"></p>
       <div id="refs"><span>设计参考</span></div>
     </div>
@@ -46,13 +56,16 @@
   <section class="takes" aria-label="选择开场版本">
     <div class="caption">
       <div class="groups" role="group" aria-label="选择开场分组">
-        <button data-group="new" aria-pressed="true">第二组 <b>9</b></button>
+        <button data-group="studies" aria-pressed="true">新作 <b>12</b></button>
+        <button data-group="saved" aria-pressed="false">收藏 <b id="count">0</b></button>
+        <button data-group="new" aria-pressed="false">第二组 <b>9</b></button>
         <button data-group="first" aria-pressed="false">第一组 <b>6</b></button>
       </div>
-      <span id="position">01 / 09</span>
     </div>
+    <div id="curation" hidden><span id="curation-note">已收藏</span><button id="share">复制片单链接</button></div>
     <div id="list"></div>
-    <div class="legend"><span><kbd>←</kbd><kbd>→</kbd> 切换</span><span><kbd>空格</kbd> 播放或暂停</span></div>
+    <p id="empty" hidden>点选片名旁的收藏图标，把喜欢的开场放到一起连播。</p>
+    <div class="legend"><span id="position">09 / 12</span><span><kbd>←</kbd><kbd>→</kbd> 切换</span><span><kbd>空格</kbd> 播放或暂停</span></div>
   </section>
 </main>
 </body>

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#040407">
 <title>朗夜帧 · AI 一体化剪辑平台 × AI 实战课</title>
-<meta name="description" content="一键制作击杀秀，学习样稿生成文案，克隆自己的声音，按时间点定制镜头。可在平台内精剪，也可导出 AE、剪映、达芬奇工程。夜不归宿、幻帧、朗姆、Y1eap（轩）四位导师联合授课，高级陪跑提供 3 对 1 指导。">
+<meta name="description" content="一键制作击杀秀，学习样稿生成文案，克隆自己的声音，按时间点定制镜头。可在平台内精剪，也可导出 AE、剪映、达芬奇工程。夜不归宿、幻帧、朗姆、Y1eap（轩）四位导师联合授课，高级陪跑提供 4 对 1 指导。">
 <link rel="icon" href="assets/compact/emblem.webp">
 <link rel="preload" as="image" href="assets/orbit.webp" fetchpriority="high">
-<script src="shutter-gate.js?v=alloy1"></script>
-<link rel="stylesheet" href="shutter.css?v=alloy1">
+<script src="shutter-gate.js?v=stardust1"></script>
+<link rel="stylesheet" href="shutter.css?v=stardust1">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="experience.css?v=alloy1">
-<script defer src="common.js"></script>
+<script defer src="common.js?v=stardust1"></script>
 <script defer src="sensory.js"></script>
 <script defer src="playback.js"></script>
 <script defer src="motion.js"></script>
@@ -20,9 +20,10 @@
 <script defer src="orbit.js"></script>
 <link rel="stylesheet" href="showcase.css">
 <script defer src="showcase.js"></script>
-<link rel="stylesheet" href="chapters.css">
-<script defer src="chapters.js?v=alloy1"></script>
-<script src="shutter.js?v=alloy1" defer></script>
+<link rel="stylesheet" href="chapters.css?v=stardust1">
+<script defer src="chapters.js?v=stardust1"></script>
+<script src="premieres.js?v=stardust1" defer></script>
+<script src="shutter.js?v=stardust1" defer></script>
 </head>
 <body class="academy">
 <div id="shutter" aria-label="朗夜帧开场">
@@ -330,14 +331,14 @@
 
 <section class="chapter" id="mentors" aria-labelledby="mentors-title"><div class="shell two">
  <div><p class="eyeline">04　/　MENTORS</p><h2 id="mentors-title">联合导师</h2>
- <p class="description">四位导师联合授课，高级陪跑 3 对 1。<br>从选题到剪辑，都可以不限次提问。</p>
+ <p class="description">四位导师联合授课，高级陪跑提供 4 对 1 指导。<br>从选题到剪辑，都可以不限次提问。</p>
  <button class="text-action" id="mentor-inquiry" data-inquiry="advanced" aria-haspopup="dialog"><span>咨询幻帧的教学安排</span> <svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></button></div>
  <div class="mentor-show">
   <div class="mentor-deck" role="group" aria-label="切换联合导师">
-   <button data-mentor="夜不归宿" aria-pressed="false"><span><img src="assets/mentor-ye.webp" width="119" height="119" alt="" decoding="async" fetchpriority="low" draggable="false"></span><b>夜不归宿</b></button>
-   <button data-mentor="幻帧" aria-pressed="true"><span><img src="assets/mentor-huan.webp" width="119" height="119" alt="" decoding="async" fetchpriority="low" draggable="false"></span><b>幻帧</b></button>
-   <button data-mentor="朗姆" aria-pressed="false"><span><img src="assets/mentor-lang.webp" width="119" height="119" alt="" decoding="async" fetchpriority="low" draggable="false"></span><b>朗姆</b></button>
-   <button data-mentor="Y1eap（轩）" aria-pressed="false"><span><img src="assets/mentor-y1eap.jpg" width="940" height="940" alt="" decoding="async" fetchpriority="low" draggable="false"></span><b>Y1eap（轩）</b></button>
+   <button data-mentor="夜不归宿" data-slot="-1" aria-pressed="false"><span><img src="assets/mentor-ye.webp" width="119" height="119" alt="" decoding="async" fetchpriority="low" draggable="false"></span><b>夜不归宿</b></button>
+   <button data-mentor="幻帧" data-slot="0" aria-pressed="true"><span><img src="assets/mentor-huan.webp" width="119" height="119" alt="" decoding="async" fetchpriority="low" draggable="false"></span><b>幻帧</b></button>
+   <button data-mentor="朗姆" data-slot="1" aria-pressed="false"><span><img src="assets/mentor-lang.webp" width="119" height="119" alt="" decoding="async" fetchpriority="low" draggable="false"></span><b>朗姆</b></button>
+   <button data-mentor="Y1eap（轩）" data-slot="2" inert tabindex="-1" aria-pressed="false"><span><img src="assets/mentor-y1eap.jpg" width="940" height="940" alt="" decoding="async" fetchpriority="low" draggable="false"></span><b>Y1eap（轩）</b></button>
   </div>
   <div class="mentor-rail unit-arrows"><button id="prev-mentor" aria-label="上一位导师"><svg class="ic" aria-hidden="true"><use href="#ChevronLeft"/></svg></button>
     <div class="mentor-position" aria-live="polite" aria-atomic="true"><b>02</b><i></i><span>04</span></div>
@@ -357,7 +358,7 @@
   <ul><li>AI 剪辑课程</li><li>专属 Skill 与成熟剪辑工作流</li><li>同款视频复刻模板，可导入 AI 软件复用</li><li>朗夜帧剪辑台 Windows 学员版</li></ul>
   <button data-inquiry="basic" class="btn movie">咨询基础课程 <svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></button></article>
   <article><h3>高级陪跑</h3><div class="cost"><span>¥</span>1688 <s>¥1988</s></div>
-  <ul><li>全部 10 项课程，不限次提问</li><li>3 对 1 导师指导，分享实战剪辑方法</li><li>短视频创作陪跑与运营变现指导</li><li>加赠价值 1188 元的剪辑课，含 Vibe Coding 制作</li><li>朗夜帧剪辑台 Windows 学员版</li></ul>
+  <ul><li>全部 10 项课程，不限次提问</li><li>4 对 1 导师指导，分享实战剪辑方法</li><li>短视频创作陪跑与运营变现指导</li><li>加赠价值 1188 元的剪辑课，含 Vibe Coding 制作</li><li>朗夜帧剪辑台 Windows 学员版</li></ul>
   <button data-inquiry="advanced" class="btn primary">咨询高级陪跑 <svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></button></article>
  </div>
  <div class="upgrade"><a href="#course" class="text-action">查看课程大纲 <svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></a><div><span>基础学员升级需补 ¥1300</span><button class="text-action" data-inquiry="upgrade">咨询升级 <svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></button></div></div>
@@ -376,7 +377,7 @@
     <button class="btn primary" data-inquiry="upgrade" aria-haspopup="dialog">咨询升级 <svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></button>
    </div>
   </div>
-  <div class="upgrade"><p><b>升级后</b>学习全部 10 项课程，享受 3 对 1 导师指导，不限次提问。</p><a href="#course" class="text-action">查看课程大纲 <svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></a></div>
+  <div class="upgrade"><p><b>升级后</b>学习全部 10 项课程，享受 4 对 1 导师指导，不限次提问。</p><a href="#course" class="text-action">查看课程大纲 <svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></a></div>
  </div>
 </div></section>
 <section id="faq" class="chapter" aria-labelledby="faq-title"><div class="shell questions">
@@ -388,8 +389,8 @@
   </div>
  </div>
  <div class="faq-list">
-        <details><summary>想学游戏剪辑，选哪种课程？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>想先用自己的录像剪一支作品，可以从基础课的 AI 剪辑、工作流和复刻模板开始。还想学编导、分镜、AE 后期，或希望获得 3 对 1 导师指导，可以选高级陪跑。</p><a class="text-link" href="#plans">查看两种方案<svg aria-hidden="true" class="ic"><use href="#ChevronRight"/></svg></a></div></details>
-        <details><summary>是谁来教？可以单独提问吗？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>夜不归宿、幻帧、朗姆、Y1eap（轩）是朗夜帧的四位联合导师。高级陪跑采用 3 对 1 的方式，由 3 位导师共同指导 1 位学员，学习期间不限次提问。</p></div></details>
+        <details><summary>想学游戏剪辑，选哪种课程？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>想先用自己的录像剪一支作品，可以从基础课的 AI 剪辑、工作流和复刻模板开始。还想学编导、分镜、AE 后期，或希望获得 4 对 1 导师指导，可以选高级陪跑。</p><a class="text-link" href="#plans">查看两种方案<svg aria-hidden="true" class="ic"><use href="#ChevronRight"/></svg></a></div></details>
+        <details><summary>是谁来教？可以单独提问吗？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>夜不归宿、幻帧、朗姆、Y1eap（轩）是朗夜帧的四位联合导师。高级陪跑采用 4 对 1 的方式，由 4 位导师共同指导 1 位学员，学习期间不限次提问。</p></div></details>
         <details><summary>学完基础课再升级，费用怎么算？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>升级按高级陪跑的原价 1988 元计算，减去已付的 688 元，需补 1300 元。直接报名高级陪跑的价格为 1688 元。</p><button class="text-link" data-inquiry="upgrade" aria-haspopup="dialog" aria-controls="contact">咨询升级<svg aria-hidden="true" class="ic"><use href="#ChevronRight"/></svg></button></div></details>
         <details><summary>报名后怎么拿到剪辑台？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>随课附赠的朗夜帧剪辑台支持 Windows 10 和 Windows 11 的 64 位系统。点击「下载平台客户端」查看安装包的开放状态。学员授权请联系幻帧。</p><button class="text-link" data-download aria-haspopup="dialog" aria-controls="client-info">下载平台客户端<svg aria-hidden="true" class="ic"><use href="#ChevronRight"/></svg></button></div></details>
         <details><summary>剪辑台里的 AI 用量怎么算？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>剪辑台激活后可以手动剪辑。自动生成、智能审片等功能需要另行连接 AI 服务，用量按你使用的账号或 API 计算，与软件授权分开。</p><a class="text-link" href="tools.html#faq">查看剪辑台常见问题<svg aria-hidden="true" class="ic"><use href="#ChevronRight"/></svg></a></div></details>

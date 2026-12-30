@@ -19,6 +19,7 @@ const choices=[
   {id:'m',title:'鎏金声纹',en:'Voiceprint',ms:2310,cover:.47,desc:'一条金色细线起伏成层叠的声纹。光标扫过波峰，声纹收拢，接回首页。',refs:[['Uiverse · Wave Menu','https://uiverse.io/JkHuger/sweet-starfish-100'],['Aceternity UI · Gemini','https://ui.aceternity.com/components/google-gemini-effect']]},
   {id:'n',title:'字幕切换',en:'Type in motion',ms:2230,cover:.495,desc:'巨幅英文字幕反向滑行，中央的中文品牌名由轮廓变成实心。字幕沿切线移出画面。',refs:[['React Bits · Scroll Velocity','https://reactbits.dev/text-animations/scroll-velocity'],['Aceternity UI · Text Hover','https://ui.aceternity.com/components/text-hover-effect']]}
 ];
+if(window.LYReel)choices.push(...window.LYReel.choices);
 const {PI,sin,cos,abs,hypot,pow,sqrt,min,max,round,exp}=Math, tau=PI*2;
 const cap=n=>min(1,max(0,n));
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -34,7 +35,7 @@ function alloyShot(host,choice){
   layer.setAttribute('aria-hidden','true');
   const landing=!!host.closest('#shutter');
   const bead=landing?document.getElementById('touch-core'):null;
-  const portrait=landing && innerWidth/innerHeight<.78;
+  const portrait=landing?innerWidth/innerHeight<.78:host.clientWidth/Math.max(1,host.clientHeight)<.78;
   const movie=landing && window.lyShot ? window.lyShot : document.createElement('video');
   if(landing)delete window.lyShot;
   const ratio=portrait?9/16:16/9;
@@ -76,7 +77,7 @@ function alloyShot(host,choice){
     }else if(landing){
       x=width/2;y=height/2;final=mid*.8;
     }else{
-      x=width*.715;y=height*.483;final=height*.795;
+      x=width*(portrait?.5:.715);y=height*(portrait?.717:.483);final=portrait?width*.543/heightFraction:height*.795;
     }
     const diameter=final*heightFraction;
     polish.style.width=polish.style.height=diameter+'px';
@@ -148,6 +149,7 @@ function alloyShot(host,choice){
 
 function create(host,id){
   const choice=choices.find(v=>v.id===id)||choices[0];
+  if(choice.study)return window.LYReel.create(host,choice);
   if(choice.id==='o')return alloyShot(host,choice);
   const canvas=document.createElement('canvas');
   canvas.className='ly-ident';
@@ -997,14 +999,17 @@ function create(host,id){
   return {choice,canvas,seek,resize,ready,destroy(){disposed=true;canvas.remove();particles=focused=lensLayer=plates=null}};
 }
 window.LYIntro={choices,create};
-const stage=document.getElementById('shutter');
-if(!stage)return;
+const firstStage=document.getElementById('shutter');
+if(!firstStage)return;
 const html=document.documentElement;
+let stop=null;
+function mountOpening(stage){
 let player,raf,timer,done=false;
+stop=finish;
 const events=new AbortController();
 function finish(){
   if(done)return;
-  done=true;
+  done=true;stop=null;
   cancelAnimationFrame(raf);clearTimeout(timer);events.abort();
   if(window.lyShot){window.lyShot.removeAttribute('src');window.lyShot.load();delete window.lyShot}
   player?.destroy();stage.remove();html.removeAttribute('data-opening');
@@ -1015,13 +1020,18 @@ try{
   const signal=events.signal;
   player=create(stage.querySelector('.intro-stage'),html.dataset.opening);
   stage.classList.add('playing');
+  // Explicit screenings may wait for the first frame. A default visit always keeps its short deadline.
+  const requested=!!reusable||!!(player.choice.study&&player.play);
+  const loadBudget=requested?4100:660;
+  const deadline=requested?player.choice.ms+loadBudget+140:3560;
+  if(requested)stage.style.animationDuration=(deadline+850)+'ms';
   let start;
   function tick(now){
     if(done)return;
     start??=now;
     const p=player.progress?player.progress():cap((now-start)/player.choice.ms);
     // A throttled connection must not hold the navigation behind a stalled clip.
-    if(player.progress && now-start>p*player.choice.ms+660)return finish();
+    if(player.progress && now-start>p*player.choice.ms+loadBudget)return finish();
     if(p>=1)return finish();
     if(p>(player.progress ? .937 : .72))stage.classList.add('out');
     if(player.paint)player.paint(p);else player.seek(p);
@@ -1032,16 +1042,26 @@ try{
   addEventListener('keydown',e=>{if(['Escape','Enter',' ','Tab','PageDown','ArrowDown'].includes(e.key)){if([' ','Enter'].includes(e.key))e.preventDefault();finish()}},{signal});
   addEventListener('resize',()=>player.resize(),{signal});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)finish()},{signal});
-  timer=setTimeout(finish,3560);
+  timer=setTimeout(finish,deadline);
   if(player.play){
     player.play();
     document.fonts?.ready.then(()=>{if(!done)player.resize()});
   }
-  if(['i','l'].includes(player.choice.id)){
+  if(player.needsImages||['i','l'].includes(player.choice.id)){
     let wait;
     const begin=()=>{clearTimeout(wait);if(!done&&!raf)raf=requestAnimationFrame(tick)};
-    wait=setTimeout(begin,380);
+    wait=setTimeout(begin,requested?1050:380);
     player.ready.then(begin);
   }else raf=requestAnimationFrame(tick);
 }catch{finish()}
+}
+const reusable=location.search.includes('review=1')?firstStage.cloneNode(true):null;
+mountOpening(firstStage);
+if(reusable)window.LYReel?.review(choices,id=>{
+  stop?.();
+  const next=reusable.cloneNode(true);
+  html.setAttribute('data-opening',id);
+  document.body.prepend(next);
+  mountOpening(next);
+});
 })();

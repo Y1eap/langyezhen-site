@@ -17,8 +17,8 @@ const contact = $('#contact');
 const inquiries = {
   course:'添加微信，备注「AI 实战课」，咨询课程和报名安排。',
   basic:'添加微信，备注「基础课程」，咨询 688 元基础课程套餐。',
-  advanced:'添加微信，备注「高级陪跑」，咨询 3 对 1 教学安排。高级陪跑费用为 1688 元。',
-  upgrade:'添加微信，备注「基础学员升级」，确认原报名信息和 1300 元升级补款。',
+  advanced:'添加微信，备注「高级陪跑」，咨询 4 对 1 教学安排。高级陪跑费用为 1688 元。',
+  upgrade:'添加微信，备注「基础学员升级」，确认原报名信息和 1300 元升级补款。升级后享受 4 对 1 导师指导。',
   download:'添加微信，备注「朗夜帧剪辑台」，领取随课附赠的 Windows 安装包和授权说明。'
 };
 // Check on demand. Never offer an HTML error page as an installer.
@@ -68,7 +68,7 @@ for (const trigger of $$('[data-inquiry]')) {
     const reason = trigger.dataset.inquiry || 'download';
     const teacher = trigger.dataset.teacher;
     $('#contact-help').textContent = teacher
-      ? '添加微信，备注「高级陪跑」，咨询' + teacher + '老师的教学安排。高级陪跑提供 3 对 1 指导，费用为 1688 元。'
+      ? '添加微信，备注「高级陪跑」，咨询' + teacher + '老师的教学安排。高级陪跑提供 4 对 1 指导，费用为 1688 元。'
       : inquiries[reason];
     contact.showModal();
   });

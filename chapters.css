@@ -114,28 +114,29 @@
 
 .lesson-more img{display:none}
 #course .description br{display:none}
-/* All four tutors stay in view as the focus moves. */
+/* Portrait focus. The arc is lit behind the actual tutor photos. */
 #mentors{overflow:clip}
-#mentors .two{align-items:center;gap:5%;grid-template-columns:.85fr 1.15fr}
+#mentors .two{align-items:center;gap:6%;grid-template-columns:.9fr 1.1fr}
 #mentors .description{line-height:1.92}
-.mentor-show{position:relative;isolation:isolate;min-width:0;container-type:inline-size}
-.mentor-deck{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;touch-action:pan-y pinch-zoom;padding:4cqi 0 9cqi;transform:translateX(var(--pan,0));transition:transform .4s var(--ease)}
-.mentor-deck:before,.mentor-deck:after{content:"";position:absolute;pointer-events:none;z-index:-1}
-.mentor-deck:before{width:76%;height:37%;top:32%;left:12%;border-top:1px solid #c7bdff33;border-radius:50%}
-.mentor-deck:after{width:52%;height:125%;left:var(--spot,37.5%);top:-20%;transform:translateX(-50%);background:radial-gradient(ellipse,#6e49ac47,transparent 69%);transition:left .5s var(--ease)}
-.mentor-deck button{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.5cqi,22px);color:#aaa7bc;min-width:0;touch-action:pan-y pinch-zoom;transition:transform .5s var(--ease),color .28s}
-.mentor-deck button:first-child,.mentor-deck button:last-child{transform:translateY(4.5cqi)}
-.mentor-deck.dragging{transition:none}
-.mentor-deck.dragging button{cursor:grabbing}
-.mentor-deck button span{display:block;width:clamp(48px,19.2cqi,126px);aspect-ratio:1;position:relative;border-radius:50%;padding:clamp(2px,.64cqi,4px);background:#101017;box-shadow:0 0 0 1px #ffffff45;transform:scale(.77);transition:transform .48s var(--ease),box-shadow .45s}
-.mentor-deck img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none;opacity:.72;transition:opacity .3s}
-.mentor-deck button:is(:hover,:focus-visible,[aria-pressed=true]){color:white}
-.mentor-deck button:is(:hover,:focus-visible,[aria-pressed=true]) img{opacity:1}
-.mentor-deck button:is(:hover,:focus-visible) span{transform:scale(.88)}
-.mentor-deck button[aria-pressed=true]{transform:translateY(-1cqi)}
-.mentor-deck button[aria-pressed=true] span{transform:scale(1);box-shadow:0 0 0 1px #ddd5ff,0 0 0 1cqi #d7bcff0d,0 0 0 2.2cqi #b294ff09}
-.mentor-deck button b{font-size:clamp(11px,3.45cqi,23px);white-space:nowrap;font-weight:560}
-.mentor-deck button:last-child b{font-size:clamp(11px,3.1cqi,21px);letter-spacing:-.02em;text-indent:.4em}
+.mentor-show{isolation:isolate;position:relative;min-width:0}
+.mentor-show:before,.mentor-deck:before{pointer-events:none}
+.mentor-show:before{content:"";position:absolute;inset:-20% 0 -10%;z-index:-1;background:radial-gradient(ellipse closest-side,#49377b4a,transparent)}
+.mentor-deck{position:relative;perspective:900px;height:clamp(222px,17vw,290px);isolation:isolate;touch-action:pan-y pinch-zoom}
+.mentor-deck:before{content:"";width:76%;height:44%;border-top:1px solid #c7bdff39;position:absolute;top:28%;left:12%;border-radius:50%}
+.mentor-deck button{position:absolute;left:50%;top:45%;width:37%;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:21px;translate:-50% -50%;padding:9px 0;cursor:pointer;transform-style:preserve-3d;touch-action:pan-y pinch-zoom;transition:transform .62s var(--ease),opacity .45s,color .45s,filter .44s;transform:translate3d(var(--pan,0px),0,0)}
+.mentor-deck [data-slot="0"]{z-index:2;color:#fff}
+.mentor-deck [data-slot="-1"],.mentor-deck [data-slot="1"]{opacity:.65;color:#cccbd9;z-index:1}
+.mentor-deck [data-slot="-1"]{transform:translate3d(calc(-98% + var(--pan,0px)),13%,-105px) rotateY(13deg) scale(.77)}
+.mentor-deck [data-slot="1"]{transform:translate3d(calc(98% + var(--pan,0px)),13%,-105px) rotateY(-13deg) scale(.77)}
+.mentor-deck.dragging button{transition:none;cursor:grabbing}
+.mentor-deck button:not([inert]):is(:hover,:focus-visible){opacity:1;filter:none}
+.mentor-deck button span{position:relative;width:clamp(92px,8.4vw,120px);aspect-ratio:1;border-radius:50%;padding:4px;background:#101017;box-shadow:0 0 0 1px #ffffff25;transition:box-shadow .48s,scale .36s var(--ease)}
+.mentor-deck img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none}
+.mentor-deck button:hover span{scale:1.09}
+.mentor-deck [data-slot="0"] span{box-shadow:0 0 0 1px #ddd5ff,0 0 0 7px #d7bcff0c,0 0 0 16px #b294ff0a}
+.mentor-deck button b{font-size:clamp(21px,2vw,33px);font-weight:570;letter-spacing:.025em;white-space:nowrap}
+.mentor-deck [data-slot="2"]{z-index:0;transform:translate3d(0,20%,-255px) scale(.5);opacity:0;pointer-events:none;transition:transform .55s var(--ease),opacity .21s ease-out}
+.mentor-deck [data-mentor="Y1eap（轩）"] b{font-size:clamp(18px,1.77vw,28px);letter-spacing:-.025em;text-indent:.35em}
 .mentor-rail{display:flex;justify-content:center;gap:24px;margin-top:7px}
 .mentor-position{display:flex;align-items:center;gap:13px;color:#aaa8bf;font:12px Arial,sans-serif;letter-spacing:.06em}
 .mentor-position b{color:#eeeefe;font-weight:550}
@@ -194,8 +195,11 @@
  #course .chapters .lesson-play{margin-bottom:12px}
  .lesson-more>div p{flex:1;line-height:1.5}
  #mentors .two{align-items:stretch;gap:23px}
- .mentor-deck{padding:7cqi 0 11cqi}
- .mentor-deck button{gap:14px}
+ .mentor-deck{height:188px}
+ .mentor-deck button{gap:15px}
+ .mentor-deck button span{width:clamp(72px,23vw,100px)}
+ .mentor-deck button b{font-size:clamp(17px,5.1vw,20px)}
+ .mentor-deck [data-mentor="Y1eap（轩）"] b{font-size:clamp(15px,4.35vw,18px)}
  .mentor-rail{margin-top:0}
  #plans .heading{flex-direction:column;align-items:start;gap:22px}
  .option-strip button{font-size:13px;padding-inline:17px;min-height:36px}

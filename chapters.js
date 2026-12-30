@@ -133,7 +133,7 @@
   set(0,'jump');jump(location.hash);
 })();
 
-/* Keep all portraits visible and move the focus without changing their order. */
+/* Three visible slots from the original carousel, with a fourth slot behind the arc. */
 (()=>{
   'use strict';
   const deck=$('.mentor-deck'),teachers=$$('[data-mentor]'),ask=$('#mentor-inquiry');
@@ -144,11 +144,18 @@
   function mentor(n,quiet=false){
     focus=(n+teachers.length)%teachers.length;
     const active=teachers[focus],name=active.dataset.mentor;
-    deck.style.setProperty('--spot',((focus+.5)/total*100)+'%');
+    teachers.forEach((button,i)=>{
+      const slot=(i-focus+total+1)%total-1;
+      button.dataset.slot=String(slot);
+      button.inert=slot===2;
+      button.tabIndex=slot===2?-1:0;
+      button.setAttribute('aria-label',button.dataset.mentor+(slot===0?'，咨询教学安排':'，转到中间'));
+    });
     choose('[data-mentor]',active);
     ask.dataset.teacher=name;
     $('span',ask).textContent='咨询'+name+'的教学安排';
     $('b',index).textContent=String(focus+1).padStart(2,'0');
+    index.setAttribute('aria-label',name+'，第 '+(focus+1)+' 位，共 '+total+' 位导师');
     index.style.setProperty('--position',focus);
     if(!quiet){
       lySound('sweep');
