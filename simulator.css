@@ -232,3 +232,4 @@
  #sim-modal .sim-scale:has(#sim-less:disabled)>span:after{content:"轻点 ＋ 放大画面";font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){#sim-shell *{animation:none!important;transition:none!important}}
+#product[aria-busy=true][data-preview]:after{inset:auto 0 0;height:2px;background:linear-gradient(90deg,#9381de24,#d3c9fd,#9381de24) 90% 0/220% 100%;pointer-events:none}
