@@ -1,5 +1,8 @@
 (()=>{
   try{
+    // Mobile goes straight into the live hero. Explicit intro previews remain available.
+    if(!new URLSearchParams(location.search).has('intro') &&
+       matchMedia('(max-width:760px), (pointer:coarse) and (max-width:1024px)').matches)return;
     const nav=performance.getEntriesByType('navigation')[0]?.type;
     const query=new URLSearchParams(location.search);
     const variant=query.get('intro');

@@ -31,44 +31,63 @@
   const frame=i=>'assets/release/m'+active+i+'.webp';
   const anim=(el,frames,duration=360)=>!motion.matches ? el.animate(frames,{duration,easing:'cubic-bezier(.18,.76,.17,1)'}) : null;
   function prepareLoops(){
-    let pending=0;
+    const compact=matchMedia('(max-width:760px), (pointer:coarse)');
     const gallery=$('.loop-gallery');
-    function updateClips() {
-      const visible=inView && !pending && !document.hidden && !$('dialog[open]') && !root.hasAttribute('data-desk-view');
+    let pending=0, current=0;
+    function retire(card) {
+      const clip=$('video',card);
+      if(!clip)return;
+      clip.pause();
+      // pause() alone can continue downloading in a hidden tab.
+      clip.removeAttribute('src');clip.load();clip.remove();
+      card.classList.remove('playing');
+    }
+    function updateClips(){
+      const visible=inView&&!pending&&!document.hidden&&!$('dialog[open]')&&!root.hasAttribute('data-desk-view');
       loopToggle.setAttribute('aria-pressed',String(auto));
       const label=auto?'暂停示例动图':'播放示例动图';
       loopToggle.title=label;
       loopToggle.setAttribute('aria-label',label);
-      for(const card of cards){
+      const single=compact.matches;
+      cards.forEach((card,i)=>{
         let clip=$('video',card);
-        if(!visible||!auto){clip?.pause();continue;}
+        if(!visible||!auto||(single&&current!==i)){
+          if(single||!auto)retire(card);
+          else clip?.pause();
+          return;
+        }
         if(!clip){
           clip=document.createElement('video');
-          clip.muted=clip.defaultMuted=clip.loop=clip.playsInline=true;
+          clip.muted=clip.defaultMuted=clip.playsInline=true;
           clip.setAttribute('aria-hidden','true');
-          clip.addEventListener('playing',()=>card.classList.add('playing'));
+          clip.addEventListener('playing',()=>{if(clip.isConnected)card.classList.add('playing')});
           clip.addEventListener('error',()=>card.classList.remove('playing'));
+          clip.addEventListener('ended',()=>{
+            if(!compact.matches||!clip.isConnected||!auto)return;
+            current=(i+1)%cards.length;updateClips();
+          });
           clip.src=card.dataset.src;
           card.append(clip);
         }
+        clip.loop=!single;
         if(clip.paused)clip.play().catch(error=>{
-          if(error.name==='NotAllowedError'&&auto){auto=false;updateClips()}
+          if(error.name==='NotAllowedError'&&auto&&clip.isConnected){auto=false;updateClips()}
         });
-      }
+      });
     }
     if('IntersectionObserver' in window){
       new IntersectionObserver(([entry])=>{
-        inView=entry.isIntersecting&&entry.intersectionRatio>=.04;
+        const entered=entry.isIntersecting&&entry.intersectionRatio>=.04;
+        if(entered===inView)return;
+        inView=entered;
         clearTimeout(pending);pending=0;
-        // A fast jump past the gallery should not start three video decoders.
-        if(inView&&auto&&!$('video',cards[0])){
+        if(inView&&auto&&!$('video',gallery)){
           pending=setTimeout(()=>{
             pending=0;
-            // The observer may still be delivering a previous frame on a busy phone.
             const box=gallery.getBoundingClientRect();
             if(box.top>=innerHeight||box.bottom<=0)return;
             updateClips();
-          },185);
+          },compact.matches?360:185);
         }
         updateClips();
       },{threshold:[0,.04]}).observe(gallery);
@@ -76,6 +95,7 @@
     const dialogTracker=new MutationObserver(updateClips);
     dialogTracker.observe(root,{attributes:true,attributeFilter:['data-desk-view']});
     for(const d of $$('dialog'))dialogTracker.observe(d,{attributes:true,attributeFilter:['open']});
+    compact.addEventListener('change',updateClips);
     motion.addEventListener('change',()=>{auto=automatic();updateClips()});
     document.addEventListener('visibilitychange',()=>{
       if(document.hidden&&watching)stopDemo();

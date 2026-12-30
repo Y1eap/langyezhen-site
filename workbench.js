@@ -16,17 +16,6 @@ const screens = [
 ];
 let selected = 0;
 let screenAnimation;
-// Deep links may choose another capture before the gallery comes into view.
-function loadFirstCapture(){
-  if(!screenImage.hasAttribute('src'))screenImage.src=screenImage.dataset.initial;
-  screenImage.loading='eager';
-}
-if('IntersectionObserver' in window){
-  const approach=new IntersectionObserver(([e])=>{
-    if(e.isIntersecting){loadFirstCapture();approach.disconnect()}
-  },{rootMargin:'480px 0px'});
-  approach.observe($('#features'));
-}else loadFirstCapture();
 function selectFeature(button) {
   const group = button.closest('.feature-list');
   const index = shotControls.indexOf(button);
@@ -48,7 +37,7 @@ function selectFeature(button) {
   const {key,title,source} = screens[index];
   screenName.textContent = title;
   screenImage.alt = title;
-  if (!changed) {loadFirstCapture();return;}
+  if (!changed) return;
   screenImage.src = source;
   screenImage.loading='eager';
   if (changed && !motion.matches && screenImage.animate) {

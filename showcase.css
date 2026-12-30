@@ -34,8 +34,7 @@
 [data-case]:is(:hover,:focus-visible) span{transform:translate(4px,-4px)}
 [data-case]:focus-visible{outline-offset:-5px}
 .agent-surface{position:relative;isolation:isolate;text-align:center;padding:2.4% 0 3.6%}
-#studio[data-away] .agent-surface:before{background-image:none}
-.agent-surface:before{position:absolute;content:"";inset:-.2% -5.5% -5%;background:linear-gradient(to bottom,#0b0e19,transparent 39%,transparent 76%,#04050a 100%),url("assets/release/horizon.png") no-repeat center bottom/100% 91%;z-index:-1;pointer-events:none}
+.agent-surface.scene-ready:before{position:absolute;content:"";inset:-.2% -5.5% -5%;background:linear-gradient(to bottom,#0b0e19,transparent 39%,transparent 76%,#04050a 100%),url("assets/release/horizon.png") no-repeat center bottom/100% 91%;z-index:-1;pointer-events:none}
 .agent-surface h3{font-weight:660;font-size:clamp(26px,3.65cqw,48px);line-height:1.28;letter-spacing:-.04em;text-shadow:0 2px 14px #050711}
 .agent-command{position:relative;width:66%;margin:4.1% auto 0;text-align:left;padding:1.5% 1.8%;border-radius:clamp(15px,1.75cqw,23px);border:1px solid #d2d7ff63;background:linear-gradient(110deg,#242b40f7,#141826fa 60%,#1b2030fa);box-shadow:0 0 0 4px #bdcaff0c,0 2px 20px #0009;transition:border-color .25s,box-shadow .3s}
 .agent-command:hover{border-color:#cbd7ffab;box-shadow:0 0 0 4px #bdcaff12,0 10px 45px #0009}
@@ -83,7 +82,7 @@
   [data-case] span{left:7px;right:5px;bottom:10px;white-space:normal;text-wrap:balance;line-height:1.36;font-size:clamp(12px,3.25vw,15px)}
   [data-case][data-current]{flex-grow:1.14}
   .agent-surface{padding:6% 0 5%}
-  .agent-surface:before{background-size:auto,auto 91%}
+  .agent-surface.scene-ready:before{background-size:auto,auto 91%}
   .agent-surface h3{font-size:clamp(23px,5vw,34px)}
   .agent-command{padding:12px;width:94%;margin-top:8%}
   .command-tools{font-size:11px;gap:8px}
@@ -107,7 +106,7 @@
 @media(max-width:364px){
   .go-release .ic,.command-tools>span,.pad-brand img{display:none}
   .go-release{font-size:10px}
-  .agent-surface:before{inset-inline:-9%}
+  .agent-surface.scene-ready:before{inset-inline:-9%}
   #desks button{gap:4px}
   #desks button .ic{width:15px}
   .loop-gallery{aspect-ratio:2.5}

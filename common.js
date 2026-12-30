@@ -16,9 +16,8 @@ function choose(selector, current) {
 const contact = $('#contact');
 const inquiries = {
   course:'添加微信，备注「AI 实战课」，咨询课程和报名安排。',
-  basic:'添加微信，备注「基础课程」，咨询 688 元基础课程套餐。',
-  advanced:'添加微信，备注「高级陪跑」，咨询 4 对 1 教学安排。高级陪跑费用为 1688 元。',
-  upgrade:'添加微信，备注「基础学员升级」，确认原报名信息和 1300 元升级补款。升级后享受 4 对 1 导师指导。',
+  basic:'添加微信，备注「基础课程」，咨询 988 元基础课程。',
+  advanced:'添加微信，备注「高级陪跑」，咨询 4 对 1 教学安排。高级陪跑费用为 1988 元。',
   download:'添加微信，备注「朗夜帧剪辑台」，咨询安装问题或会员权益。'
 };
 const clientInfo=$('#client-info');
@@ -37,7 +36,7 @@ for (const trigger of $$('[data-inquiry]')) {
     const reason = trigger.dataset.inquiry || 'download';
     const teacher = trigger.dataset.teacher;
     $('#contact-help').textContent = teacher
-      ? '添加微信，备注「高级陪跑」，咨询' + teacher + '老师的教学安排。高级陪跑提供 4 对 1 指导，费用为 1688 元。'
+      ? '添加微信，备注「高级陪跑」，咨询' + teacher + '老师的教学安排。高级陪跑提供 4 对 1 指导，费用为 1988 元。'
       : inquiries[reason];
     contact.showModal();
   });
@@ -246,7 +245,7 @@ function defaultQuality() {
   const net = navigator.connection;
   const slow = (!net && mobile.matches) || net?.saveData || ['slow-2g','2g','3g'].includes(net?.effectiveType)
     || (net?.downlink > 0 && net.downlink < (activeFilm === 'main-promo' ? 2.25 : 1.6));
-  return preferLite || slow ? '540' : '720';
+  return preferLite || slow || mobile.matches || matchMedia('(pointer:coarse)').matches ? '540' : '720';
 }
 function currentPosition() {
   return pendingSeek ?? (video.currentTime || 0);
@@ -276,7 +275,7 @@ function buffering() {
     !video.error && video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA;
   hintTimer = setTimeout(()=>{
     if (waiting()) message(currentPosition() > 0 ? '正在缓冲…' : '正在加载…');
-  },450);
+  },240);
   bufferTimer = setTimeout(()=>{
     if (!waiting()) return;
     if (sourceQuality !== '540' && !attempted.has('540')) {
@@ -321,6 +320,7 @@ function loadSource(level, position = 0, play = true) {
     if (activeFilm === 'studio') { chapter.disabled = false; updateCaption(); }
   };
   video.preload = play ? 'auto' : 'metadata';
+  video.setAttribute('fetchpriority','high');
   // Distinguish the corrected master from copies cached by in-app browsers.
   const revision = activeFilm === 'main-promo' ? '?v=149335' : '';
   video.src = 'https://langyezhen.cn/media/' + folder + activeFilm + suffix + '.mp4' + revision;
@@ -426,3 +426,43 @@ addEventListener('pagehide', () => {
   if (player.open) player.close();
   video.pause();
 });
+
+// Fetch the actual picture sources only when the section is close. A native
+// lazy image alone can still fetch all twenty cards at once on mobile.
+(() => {
+  const nearby = new Set();
+  const blockers = [...document.querySelectorAll('#player,#screening')];
+  const watch = 'IntersectionObserver' in window ? new IntersectionObserver(records => {
+    for (const item of records) {
+      if (item.isIntersecting) nearby.add(item.target);
+      else nearby.delete(item.target);
+    }
+    drain();
+  }, {rootMargin:'96px 120px'}) : null;
+  function drain() {
+    if (document.hidden || blockers.some(el => el.open)) return;
+    for (const el of nearby) {
+      watch?.unobserve(el);
+      if (el.dataset.near) {
+        // A course or feature selected in the meantime has priority.
+        if (!el.hasAttribute('src')) {
+          const source=el.closest('picture')?.querySelector('source[data-nearset]');
+          if (source) {
+            source.srcset=source.dataset.nearset;
+            delete source.dataset.nearset;
+          }
+          el.src=el.dataset.near;
+        }
+        delete el.dataset.near;
+      } else el.classList.add('scene-ready');
+    }
+    nearby.clear();
+  }
+  for (const el of document.querySelectorAll('img[data-near],.agent-surface')) {
+    if (watch) watch.observe(el);
+    else nearby.add(el);
+  }
+  document.addEventListener('visibilitychange',drain);
+  blockers.forEach(el=>el.addEventListener('close',drain));
+  drain();
+})();

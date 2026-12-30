@@ -7,15 +7,6 @@
   const count=units.length,wrap=n=>(n+count)%count;
   let selected=-1,hover=0,pinned=false,gesture,suppressClick=false,scrubbing=false;
   const ease='cubic-bezier(.18,.79,.18,1)';
-  const warmStrip=()=>{
-    for(const img of $$('#course img[data-src]')){img.src=img.dataset.src;delete img.dataset.src}
-  };
-  if('IntersectionObserver' in window){
-    const near=new IntersectionObserver(([e])=>{
-      if(e.isIntersecting){warmStrip();near.disconnect()}
-    },{rootMargin:'380px 0px'});
-    near.observe($('#course'));
-  }else warmStrip();
   function swap(src,way,fast){
     for(const ghost of $$('.outgoing',stage))ghost.remove();
     const previous=image.cloneNode();
@@ -63,7 +54,7 @@
     $('.unit-name strong').textContent=name;
     $('#unit-note').textContent=data.note;
     $('#try-unit span').textContent='播放示例 · '+data.title;
-    swap(data.art,way,source==='drag');
+    if(changed||image.dataset.near!==data.art)swap(data.art,way,source==='drag');
     if(changed&&source==='action')lySound('sweep');
     if(changed&&source==='drag')lySound('hover');
   }
@@ -257,17 +248,8 @@
     el.animate([{opacity:.06,transform:'translate3d(0,'+from+'px,0)'},{opacity:1,transform:'none'}],
       {duration:465,delay:index*62,easing:ease,fill:'backwards',id:'enter'});
   }
-  segmented($('#plans .option-strip'),'[data-rate]',button=>{
-    const up=button.dataset.rate==='upgrade';
-    $('#rate-first').hidden=up;
-    $('#rate-up').hidden=!up;
-    if(up){
-      $$('.rate-math>*,.rate-extra').forEach((el,i)=>enter(el,i,22));
-    }else $$('.rates article').forEach((el,i)=>enter(el,i));
-  });
   const faq=$$('#faq .faq-list details');
   faq.forEach((item,i)=>{
-    item.dataset.topic=i===3||i===4?'app':'class';
     const number=document.createElement('small');
     number.textContent=String(i+1).padStart(2,'0');
     number.setAttribute('aria-hidden','true');

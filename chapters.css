@@ -148,20 +148,6 @@
 .option-strip button{color:#b7b6c1;font-size:14px;font-weight:530;min-height:39px;padding:0 21px;transition:color .23s;white-space:nowrap;border-radius:40px}
 .option-strip button:hover{color:white}
 .option-strip button[aria-pressed=true]{color:#17151d}
-.upgrade>div{display:flex;align-items:center;gap:18px;font-size:14px}
-.rate-sheet{margin-top:44px;padding:clamp(36px,4.2vw,70px);border-radius:26px;border:1px solid #cbb7ff36;background:radial-gradient(ellipse at 89% -10%,#5544826b,transparent 65%),#101015;overflow:hidden}
-.rate-math,.rate-extra{display:flex;justify-content:space-between;align-items:center;gap:22px}
-.rate-math{padding:1.6vw 1% clamp(46px,5.3vw,85px)}
-.rate-math>div{display:grid;gap:21px;color:#c6c6ce}
-.rate-math span{font-size:clamp(16px,1.3vw,21px);font-weight:470}
-.rate-math b{font:570 clamp(52px,6.05vw,108px)/1 Arial,sans-serif;letter-spacing:-.06em;color:#f5f5fa}
-.rate-math small{font-size:.49em;margin-right:.1em;font-weight:450}
-.rate-math i{font:350 clamp(30px,3.6vw,68px)/1 Arial,sans-serif;color:#878597;translate:0 .39em}
-.rate-math .balance,.rate-math .balance b{color:#dacaff}
-.rate-extra{border-top:1px solid #ffffff26;padding-top:clamp(26px,3vw,56px)}
-.rate-extra h3{font-size:clamp(20px,1.6vw,32px);margin-bottom:14px;font-weight:550}
-.rate-extra p{color:#b5b4c3;font-size:15px;line-height:1.82}
-.rate-extra .btn{flex:none}
 .topics{margin-top:40px}
 .topics button{padding-inline:clamp(12px,1.3vw,21px)}
 #faq .faq-list summary{gap:20px;justify-content:start;position:relative;transition:color .26s,padding-inline .32s var(--ease)}
@@ -183,7 +169,6 @@
  .topics button{font-size:12px;padding-inline:9px}
  #faq .questions{grid-template-columns:35% 1fr;gap:4.5%}
  #mentors .description{font-size:14px}
- .rate-math{gap:14px}
 }
 @media(max-width:760px){
  #course .description br{display:block}
@@ -203,20 +188,6 @@
  .mentor-rail{margin-top:0}
  #plans .heading{flex-direction:column;align-items:start;gap:22px}
  .option-strip button{font-size:13px;padding-inline:17px;min-height:36px}
- .rate-sheet{padding:25px 22px;border-radius:20px;margin-top:24px}
- .rate-math,.rate-extra{align-items:stretch;flex-direction:column}
- .rate-math{gap:16px;padding:0 0 24px}
- .rate-math i{display:none}
- .rate-math>div{display:flex;justify-content:space-between;align-items:center;gap:10px}
- .rate-math b{font-size:32px;letter-spacing:-.03em}
- .rate-math small{font-size:.6em}
- .rate-math>div:nth-child(3) b:before{content:"− ";font-size:.72em}
- .rate-math .balance{padding-top:18px;border-top:1px solid var(--line)}
- .rate-math .balance b{font-size:45px}
- .rate-extra h3{font-size:18px}
- .rate-extra p{font-size:14px}
- .upgrade>div{flex-wrap:wrap;gap:8px 14px}
- .upgrade .text-action{font-size:14px}
  .topics{margin-top:25px}
  #faq .faq-list summary{gap:10px}
  #faq .faq-list details>div{padding-left:28px}
@@ -255,7 +226,9 @@
 /* Thumb-height controls with the same chapter rhythm on small screens. */
 @media(max-width:760px){
  .academy #course .study .description{margin-top:16px;font-size:15px;line-height:1.75}
- #course .study .description br{display:none}
+ #course .study .description br{display:block}
+ #plans .heading{display:flex;align-items:center;justify-content:space-between;flex-flow:row wrap;gap:6px 10px}
+ #plans .heading>a{font-size:13px}
  #course #unit-preview{margin-top:18px}
  #course .unit-art{border-radius:16px}
  #course #try-unit{min-height:44px;bottom:10px;left:10px}
@@ -281,12 +254,12 @@
  #mentors .mentor-deck{height:clamp(176px,48vw,210px)}
  #mentors .mentor-deck button{gap:17px}
  #mentors .mentor-rail{margin-top:5px;gap:20px}
- #plans .option-strip,#faq .option-strip{display:flex;width:100%;min-width:0;max-width:460px}
- #plans .option-strip button,#faq .option-strip button{min-height:42px;font-size:14px;padding-inline:6px;flex:1 0 auto}
+ #faq .option-strip{display:flex;width:100%;min-width:0;max-width:460px}
+ #faq .option-strip button{min-height:42px;font-size:14px;padding-inline:6px;flex:1 0 auto}
  #plans .rates{margin-top:23px;gap:18px}
  #plans .rates li{font-size:14px;line-height:1.66}
  #plans .rates h3{font-size:22px}
- #plans .rates .btn,#plans .rate-extra .btn{min-height:48px}
+ #plans .rates .btn{min-height:48px}
  #plans .text-action{min-height:44px}
  #plans .upgrade{font-size:14px}
  #faq .topics{margin-top:19px}
@@ -301,5 +274,5 @@
  #course .unit-name strong{font-size:14px}
  #course .unit-transport .unit-arrows{gap:5px}
  #course .chapters .lesson-more p{font-size:12px}
- #plans .option-strip button,#faq .option-strip button{font-size:13px}
+ #faq .option-strip button{font-size:13px}
 }
