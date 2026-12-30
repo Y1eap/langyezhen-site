@@ -17,8 +17,8 @@
   <a class="logo" href="index.html"><img src="assets/emblem.webp" width="40" height="40" alt="">朗夜帧</a>
   <span class="tag">开场选片</span>
   <nav>
-    <button id="all" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h14M3 10h9M3 15h6M14 13l7 4-7 4Z"/></svg><span>连播六版</span></button>
-    <a id="launch" href="index.html?intro=a" target="_blank" rel="noopener"><span>首页试看</span><svg viewBox="0 0 24 24"><path d="m6 18 12-12M6 6h12v12"/></svg></a>
+    <button id="all" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h14M3 10h9M3 15h6M14 13l7 4-7 4Z"/></svg><span>连播本组</span></button>
+    <a id="launch" href="index.html?intro=g" target="_blank" rel="noopener"><span>首页试看</span><svg viewBox="0 0 24 24"><path d="m6 18 12-12M6 6h12v12"/></svg></a>
   </nav>
 </header>
 <main>
@@ -38,13 +38,19 @@
       </div>
     </div>
     <div class="description" aria-live="polite">
-      <h1><span id="badge">A</span><span id="title">水银涟漪</span></h1>
+      <h1><span id="badge">G</span><span id="title">棱光透镜</span></h1>
       <p id="description"></p>
       <div id="refs"><span>设计参考</span></div>
     </div>
   </section>
   <section class="takes" aria-label="选择开场版本">
-    <div class="caption"><h2>开场方案</h2><span>01 / 06</span></div>
+    <div class="caption">
+      <div class="groups" role="group" aria-label="选择开场分组">
+        <button data-group="new" aria-pressed="true">新增 <b>8</b></button>
+        <button data-group="first" aria-pressed="false">第一组 <b>6</b></button>
+      </div>
+      <span id="position">01 / 08</span>
+    </div>
     <div id="list"></div>
     <div class="legend"><span><kbd>←</kbd><kbd>→</kbd> 切换</span><span><kbd>空格</kbd> 播放或暂停</span></div>
   </section>

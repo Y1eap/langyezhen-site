@@ -96,3 +96,33 @@ kbd{border:1px solid #ffffff24;border-radius:4px;padding:2px 6px;margin:0 3px 0 
 }
 @media(max-width:362px){nav svg{display:none}.logo{font-size:15px}.take b i{margin-right:3px}nav>*{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.take[hidden]{display:none}
+.groups{display:flex;gap:6px;align-items:center}
+.groups button{font-size:14px;font-weight:520;line-height:1;min-height:34px;gap:9px;padding:0 13px;border-radius:9px;color:#aaa8b6}
+.groups b{font:13px Consolas,monospace;font-weight:500;color:#a59cc3}
+.groups button[aria-pressed=true]{background:#a58ce824;color:#f1ecff}
+.groups button[aria-pressed=true] b{color:#d3c2ff}
+.groups button:hover{color:white;background:#ad91eb14}
+@media(min-width:1001px){
+ .caption{margin-bottom:11px}
+ #list{gap:4px}
+ .take{grid-template-columns:clamp(86px,min(7.63vw,12.5svh),118px) 1fr 14px;padding:7px 9px;gap:15px}
+ .take small{font-size:12px;margin-top:3px}
+ .take b{font-size:clamp(14px,1.09vw,18px)}
+ .legend{margin-top:14px;padding-top:14px}
+}
+@media(min-width:1001px) and (max-height:770px){
+ .take{grid-template-columns:80px 1fr 12px;padding:5px 8px}
+ .take b{font-size:14px}
+ .take small{margin-top:1px}
+}
+@media(min-width:660px) and (max-width:1000px){#list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){
+ .caption{margin-bottom:8px}
+ .groups{gap:2px}
+ .groups button{font-size:13px;padding:0 11px;gap:6px}
+ #list{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .take{padding:5px 5px 7px;gap:5px}
+ .take b{font-size:clamp(10px,3.31vw,15px)}
+}
