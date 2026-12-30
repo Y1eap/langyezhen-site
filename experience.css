@@ -481,3 +481,58 @@ dialog{border:1px solid #ffffff20;background:#121216;box-shadow:0 30px 110px #00
 @media(max-width:760px){.academy .scene-foot{justify-content:space-between}#touch-hint{font-size:11px;gap:5px}}
 @media(prefers-reduced-motion:reduce){#touch-core,#touch-hint,#dust,#air{display:none}.academy .scene-foot{justify-content:center}}
 @media(prefers-reduced-motion:reduce) and (min-width:761px){.academy .scene-foot{display:grid}}
+
+/* The platform and the workshop share one typographic lockup. */
+.academy .intro-copy #main-title{font-size:clamp(39px,min(5.13vw,8.85svh),83px);margin:.46em 0 0 -.035em;line-height:1.12;letter-spacing:-.047em;white-space:nowrap}
+.academy #main-title b{font-weight:735;display:block}
+.academy .intro-copy #main-title span{display:flex;align-items:center;font-size:1.38em;letter-spacing:-.037em;gap:.2em;line-height:1.15;padding:.052em 0 .065em;color:transparent;-webkit-text-fill-color:transparent}
+.academy #main-title i{font:300 .85em/1 "Segoe UI Light","Helvetica Neue",Arial,sans-serif;color:#b3a0f7;-webkit-text-fill-color:currentColor;letter-spacing:-.02em}
+.intro-copy .tutor-sign{white-space:nowrap}
+.hero-course{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:540;color:#e2daff}
+.hero-course svg{width:16px;height:16px;transition:transform .24s}
+.hero-course:hover svg{transform:translateX(4px)}
+.intro-copy .actions{gap:clamp(18px,1.9vw,32px)}
+.intro-copy .blurb{font-size:clamp(14px,1.18vw,21px)}
+.academy .last h2{margin:20px 0 38px .5em}
+.download-logo{display:block;margin:auto;width:clamp(76px,7.8vw,122px);height:auto;filter:drop-shadow(0 0 34px #8552fb41)}
+.download-info{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0 0;font-size:13px;color:#b3afc4}
+.download-info span{border-left:1px solid #ffffff35;padding-left:12px}
+.client-download svg{width:19px;height:19px}
+@media(max-width:1024px){
+ .intro-copy .actions{gap:16px}
+ .intro-copy .play-link time{display:none}
+ .hero-course{font-size:14px}
+ .hero-course svg{display:none}
+}
+@media(max-width:760px) and (min-height:561px),(max-width:760px) and (orientation:portrait){
+ .academy .intro-copy #main-title{font-size:clamp(30px,10.3vw,61px);margin:.53em auto 0}
+ .academy .intro-copy #main-title span{font-size:1.31em;justify-content:center}
+ .intro-copy .blurb{font-size:clamp(11px,3.27vw,16px);line-height:1.84}
+ .intro-copy .actions{gap:clamp(15px,5.3vw,27px)}
+ .intro-copy .btn{padding-inline:15px}
+ .intro-copy .play-link,.hero-course{font-size:clamp(12px,3.45vw,15px)}
+ .intro-copy .play-link{gap:6px}
+}
+@media(max-width:370px){
+ .intro-copy .actions{gap:13px}
+ .intro-copy .btn{font-size:12px;padding-inline:13px}
+ .download-info{font-size:11px}
+}
+@media(max-width:760px) and (orientation:landscape) and (max-height:560px){
+ .academy .intro-copy #main-title{font-size:5.49vw}
+ .intro-copy .blurb{font-size:clamp(11px,1.8vw,14px)}
+ .intro-copy .actions{gap:12px}
+ .intro-copy .btn{padding:0 13px;font-size:12px}
+ .intro-copy .play-link,.hero-course{font-size:12px}
+}
+@media(forced-colors:active){.academy .intro-copy #main-title span{-webkit-text-fill-color:CanvasText}}
+
+#client-info{background:linear-gradient(152deg,#191924,#101017 78%);border:1px solid #ffffff26;border-radius:28px;box-shadow:0 12px 90px #0009;color:#fff;width:min(412px,90vw);margin:auto;position:fixed;text-align:center;padding:38px clamp(23px,5vw,42px)}
+#client-info::backdrop{background:#030408bf;backdrop-filter:blur(7px)}
+#client-info .close{position:absolute;right:17px;top:17px;width:34px;height:34px}
+#client-info img{margin:0 auto 14px;filter:drop-shadow(0 0 16px #8f69fb45)}
+#client-info h2{font-size:26px;font-weight:620;line-height:1.35}
+#client-info .system-requirement{font:13px/1.5 Arial;color:#b3afca;margin-top:7px}
+#client-status{color:#d5d5df;font-size:15px;line-height:1.75;text-wrap:balance;margin:21px 0;border-top:1px solid #ffffff18;padding-top:18px}
+#client-info .btn{width:100%;display:flex;justify-content:center;margin-top:10px}
+#client-info .btn[hidden]{display:none}

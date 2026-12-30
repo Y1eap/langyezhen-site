@@ -133,20 +133,23 @@
   set(0,'jump');jump(location.hash);
 })();
 
-/* Three real mentor portraits rotate through a single point of focus. */
+/* Keep all portraits visible and move the focus without changing their order. */
 (()=>{
   'use strict';
   const deck=$('.mentor-deck'),teachers=$$('[data-mentor]'),ask=$('#mentor-inquiry');
-  let focus=1,drag,swiped=false;
+  const index=$('.mentor-position'),total=teachers.length;
+  $('span',index).textContent=String(total).padStart(2,'0');
+  index.style.setProperty('--mentor-count',total);
+  let focus=teachers.findIndex(el=>el.getAttribute('aria-pressed')==='true'),drag,swiped=false;
   function mentor(n,quiet=false){
     focus=(n+teachers.length)%teachers.length;
     const active=teachers[focus],name=active.dataset.mentor;
-    teachers.forEach((el,i)=>{el.dataset.slot=(i-focus+4)%3-1});
+    deck.style.setProperty('--spot',((focus+.5)/total*100)+'%');
     choose('[data-mentor]',active);
     ask.dataset.teacher=name;
     $('span',ask).textContent='咨询'+name+'的教学安排';
-    $('.mentor-position b').textContent='0'+(focus+1);
-    $('.mentor-position').style.setProperty('--position',focus);
+    $('b',index).textContent=String(focus+1).padStart(2,'0');
+    index.style.setProperty('--position',focus);
     if(!quiet){
       lySound('sweep');
       if(!motion.matches)ask.animate([{transform:'translateY(8px)',opacity:.35},{transform:'none',opacity:1}],{duration:290,easing:'ease-out'});
@@ -164,12 +167,13 @@
       mentor(focus+(e.key==='ArrowLeft'?-1:1));
       teachers[focus].focus({preventScroll:true});
     });
-    b.addEventListener('pointerdown',e=>{
-      if(e.button||!e.isPrimary)return;
-      swiped=false;
-      drag={start:e.clientX,y:e.clientY,id:e.pointerId,el:b};
-      b.setPointerCapture(e.pointerId);
-    });
+  });
+  deck.addEventListener('pointerdown',e=>{
+    if(e.button||!e.isPrimary)return;
+    swiped=false;
+    const el=e.target.closest('[data-mentor]')||deck;
+    drag={start:e.clientX,y:e.clientY,id:e.pointerId};
+    el.setPointerCapture(e.pointerId);
   });
   deck.addEventListener('pointermove',e=>{
     if(!drag||e.pointerId!==drag.id)return;
@@ -193,7 +197,7 @@
   for(const type of ['pointerup','pointercancel','lostpointercapture'])deck.addEventListener(type,clear);
   $('#prev-mentor').onclick=()=>mentor(focus-1);
   $('#next-mentor').onclick=()=>mentor(focus+1);
-  mentor(1,true);
+  mentor(Math.max(0,focus),true);
 })();
 
 /* One sliding highlight per segmented control. Keep native button focus and details semantics. */

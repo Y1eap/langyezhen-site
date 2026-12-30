@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#030305">
-  <meta name="description" content="随朗夜帧 AI 剪辑实战课附赠的 Windows 剪辑台。看一键出片、文案写作、素材搜索、字幕和横竖封面的实机演示，联系幻帧获取学员版。">
-  <title>朗夜帧剪辑台 · AI 剪辑实战课随课附赠</title>
+  <meta name="description" content="在线体验朗夜帧 AI 一体化剪辑平台。浏览击杀秀、按时间点定制、文案分析与生成、AI 声音克隆、平台内精剪和 AE、剪映、达芬奇工程导出。">
+  <title>朗夜帧 · AI 一体化剪辑平台</title>
   <link rel="icon" type="image/webp" href="assets/compact/emblem.webp">
   <link rel="preload" as="image" href="assets/release/home.jpg" fetchpriority="high">
   <script src="shutter-gate.js"></script>
@@ -17,15 +17,15 @@
   <script src="workbench.js" defer></script>
   <script src="sensory.js" defer></script>
   <script src="studio.js" defer></script>
+  <link rel="stylesheet" href="simulator.css">
+  <script src="simulator.js" defer></script>
   <link rel="stylesheet" href="showcase.css">
   <script src="showcase.js" defer></script>
 <script src="shutter.js" defer></script>
 </head>
 <body class="tool-site">
-<div id="shutter" role="presentation">
-  <div class="reel-title" aria-hidden="true"><i></i>朗夜帧</div>
-  <div class="cut-frames" aria-hidden="true"></div>
-  <div class="cut-names" aria-hidden="true"></div>
+<div id="shutter" aria-label="朗夜帧开场">
+  <div class="intro-stage" aria-hidden="true"></div>
   <button id="skip-opening" aria-label="跳过开场">跳过 <svg viewBox="0 0 22 16" width="17" height="15" aria-hidden="true"><path d="m4 2 6 6-6 6m8-12 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
 </div>
 
@@ -73,7 +73,7 @@
       <img src="assets/emblem.webp" width="36" height="36" alt="">朗夜帧
     </a>
     <nav id="nav" aria-label="网站导航">
-      <a href="#home" aria-current="location">剪辑台概览</a>
+      <a href="#home" aria-current="location">平台体验</a>
       <a href="#generate">一键生成</a>
       <a href="#features">功能导览</a>
       <a href="#guide">使用教程</a>
@@ -81,7 +81,7 @@
       <a class="return-course" href="index.html#studio">返回课程</a>
     </nav>
     <div class="nav-tools"><button id="sound" aria-label="交互音效" aria-pressed="false" title="开启音效"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="sound-label">音效关</span></button>
-      <button class="btn small" data-download aria-haspopup="dialog" aria-controls="contact">申请下载</button>
+      <button class="btn small" data-download aria-haspopup="dialog" aria-controls="client-info">下载客户端</button>
       <button id="menu" aria-label="展开导航" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" class="ic"><use href="#Menu"/></svg><svg aria-hidden="true" class="ic"><use href="#X"/></svg></button>
     </div>
   </div>
@@ -91,44 +91,55 @@
   <section id="home" class="studio-intro" aria-labelledby="main-title">
     <div class="studio-hero">
       <div class="studio-copy">
-        <p class="eyeline"><i aria-hidden="true"></i>朗夜帧剪辑台<span>随课附赠</span></p>
+        <p class="eyeline"><i aria-hidden="true"></i>朗夜帧<span>AI 一体化剪辑平台</span></p>
         <h1 id="main-title">放入素材<span>一键出片</span></h1>
-        <p class="studio-lead">从试映室挑一支作品，拆开看每个切点。<br>把你的素材和想法交给全能 Agent。</p>
+        <p class="studio-lead">让 AI 写稿、配音，剪出你的击杀秀。<br>在这里精剪，或把工程带回熟悉的软件。</p>
         <div class="actions">
-          <button class="btn primary" data-download aria-haspopup="dialog" aria-controls="contact"><svg class="ic" aria-hidden="true"><use href="#Windows"/></svg>申请下载</button>
+          <button class="btn primary" id="open-sim" aria-haspopup="dialog" aria-controls="sim-modal"><svg class="ic" aria-hidden="true"><use href="#Maximize2"/></svg>放大体验</button>
           <button class="play-link try-screening" data-screening="0" aria-controls="screening" aria-haspopup="dialog"><span><svg class="ic" aria-hidden="true"><use href="#Split"/></svg></span>体验作品拆解</button>
         </div>
-        <p class="platform">Windows 10 / 11 · 64 位 <i></i> 1.1.94 内测预览</p>
+        <p class="platform">1.1.94 内测预览 <i></i> 仅可浏览，不会执行操作</p>
       </div>
-      <div class="studio-stage" aria-label="剪辑流程预览" role="group">
-        <div class="studio-rig">
-          <div class="studio-monitor">
-            <button id="product" data-active-frame="project" aria-label="放大查看工程首页实机界面" aria-haspopup="dialog">
-              <picture data-hero-frame="project"><img width="1440" height="900" src="assets/release/home.jpg" fetchpriority="high" alt="朗夜帧 1.1.94 受邀内测版，工程首页"></picture>
-              <picture data-hero-frame="allround" hidden><img src="assets/release/agent.jpg" decoding="async" fetchpriority="low" width="1440" height="900" alt="朗夜帧，全能 Agent界面"></picture>
-              <picture data-hero-frame="screenings" hidden><img src="assets/release/screenings.png" decoding="async" fetchpriority="low" width="1440" height="900" alt="朗夜帧，试映室界面"></picture>
-              <picture data-hero-frame="compare" hidden><img src="assets/release/compare.png" decoding="async" fetchpriority="low" width="1440" height="900" alt="朗夜帧，拉片对照界面"></picture>
-              <span class="studio-open"><svg class="ic" aria-hidden="true"><use href="#Maximize2"/></svg></span>
-            </button>
-          </div>
-          <div class="edit-deck">
-            <div class="edit-toolbar">
-              <button id="sequence-toggle" aria-label="播放流程预览" aria-pressed="false"><svg class="ic solid" aria-hidden="true"><use href="#Play"/></svg><svg class="ic pause-mark" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="5"/></svg></button>
-              <span class="readout"><span id="edit-time">00:00.98</span> <i>/</i> 00:12.00</span>
-              <span class="timeline-invite"><svg class="ic" aria-hidden="true"><use href="#AudioLines"/></svg>拖动时间线预览</span>
-            </div>
-            <div class="edit-tracks">
-              <div class="edit-ruler" aria-hidden="true"><i>00</i><i>03</i><i>06</i><i>09</i><i>12</i></div>
-              <div class="edit-clips" aria-hidden="true">
-                <span data-frame="project" class="active">工程首页</span><span data-frame="allround">全能 Agent</span><span data-frame="screenings">试映室</span><span data-frame="compare">拉片对照</span>
+      <div class="studio-stage" id="experience" aria-label="朗夜帧平台只读体验" role="region">
+        <div id="sim-mount">
+          <div class="sim-shell" id="sim-shell">
+            <div class="sim-top">
+              <div class="sim-history">
+                <button id="sim-back" aria-label="上一步" disabled><svg class="ic" aria-hidden="true"><use href="#ChevronLeft"/></svg></button>
+                <button data-sim="project" id="sim-start" aria-label="回到工程首页"><svg class="ic" aria-hidden="true"><use href="#PanelsTopLeft"/></svg><span>工程首页</span></button>
+                <b id="sim-name" aria-live="polite"></b>
               </div>
-              <svg class="wave-track" viewBox="0 0 800 26" preserveAspectRatio="none" aria-hidden="true"><path></path></svg>
-              <div class="playhead" aria-hidden="true"></div>
-              <input id="sequence" type="range" min="0" max="1200" step="1" value="98" aria-label="拖动浏览新版功能" aria-valuetext="工程首页，0.98 秒">
+              <div class="sim-options">
+                <button id="sim-lights" aria-pressed="false" title="显示可点击区域"><svg class="ic" aria-hidden="true"><use href="#ScanSearch"/></svg><span>显示热点</span></button>
+                <button id="sim-expand" aria-label="放大体验" title="放大体验" aria-controls="sim-modal"><svg class="ic" aria-hidden="true"><use href="#Maximize2"/></svg><svg class="ic" aria-hidden="true"><use href="#X"/></svg></button>
+              </div>
+            </div>
+            <div class="sim-window">
+              <div id="product" data-active-frame="project">
+                <img src="assets/release/home.jpg" width="1440" height="900" fetchpriority="high" alt="朗夜帧工程首页" draggable="false">
+                <div id="sim-spots" role="group" aria-label="界面内可点击的功能"></div>
+                <div id="sim-export" class="sim-menu" hidden>
+                  <strong>导出</strong>
+                  <p>视频文件</p>
+                  <button data-locked>MP4 成片<span>.mp4</span></button>
+                  <p>可编辑工程</p>
+                  <button data-locked>After Effects<span>AE</span></button>
+                  <button data-locked>剪映专业版<span>剪映</span></button>
+                  <button data-locked>DaVinci Resolve<span>达芬奇</span></button>
+                  <small>导出选项示意 · 需在客户端使用</small>
+                </div>
+              </div>
+              <div class="sim-toast" role="status" hidden></div>
+            </div>
+            <div class="sim-foot">
+              <nav id="sim-tabs" aria-label="切换体验工作台"></nav>
+              <div id="sim-path" role="group" aria-label="探索当前工作台"></div>
             </div>
           </div>
         </div>
+        <p class="sim-help"><i></i>点击界面探索功能<span>只读体验</span></p>
       </div>
+
     </div>
     <div class="scene-foot">
       <div class="marks"><b>01</b><div><a href="#home" aria-label="概览" title="概览"></a><a href="#generate" aria-label="一键生成" title="一键生成"></a><a href="#features" aria-label="功能导览" title="功能导览"></a><a href="#guide" aria-label="使用教程" title="使用教程"></a><a href="#faq" aria-label="常见问题" title="常见问题"></a></div>05</div>
@@ -148,7 +159,7 @@
         <a class="text-action" href="#features">全部功能 <svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></a>
       </div>
       <div class="flow-switch" role="group" aria-label="选择生成类型">
-        <button data-flow="cut" aria-pressed="true" aria-controls="flow-cut">游戏高光</button>
+        <button data-flow="cut" aria-pressed="true" aria-controls="flow-cut">一键击杀秀</button>
         <button data-flow="voice" aria-pressed="false" aria-controls="flow-voice">口播文案</button>
         <button data-flow="cover" aria-pressed="false" aria-controls="flow-cover">横竖封面</button>
       </div>
@@ -156,8 +167,8 @@
         <article class="flow-panel" id="flow-cut">
           <div class="flow-copy">
             <p class="flow-kind"><svg class="ic" aria-hidden="true"><use href="#Clapperboard"/></svg>创作台</p>
-            <h3>从整局录像里<br>剪出精彩几秒。</h3>
-            <p>选好类型和时长，让 AI 编排镜头、检查成片。想把几次精彩操作连成集锦，直接进入击杀秀专区。</p>
+            <h3>一局录屏，<br>一键剪成击杀秀。</h3>
+            <p>导入录屏，让 AI 选出高光镜头。想突出哪次操作，直接说「第 8 秒慢放，击杀时保留原声，第 12 秒切到下一场」。</p>
             <div class="flow-links"><button data-view="creator" aria-haspopup="dialog">出片设置<svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></button><button data-view="highlights" aria-haspopup="dialog">击杀秀专区<svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></button><button data-view="split" aria-haspopup="dialog">AE 点缀<svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></button></div>
           </div>
           <button class="flow-visual highlight-still" data-view="highlights" aria-label="打开击杀秀专区实机图" aria-haspopup="dialog">
@@ -170,8 +181,8 @@
           <div class="flow-copy">
             <p class="flow-kind"><svg class="ic" aria-hidden="true"><use href="#PenLine"/></svg>文案库</p>
             <h3>给个选题，<br>按你的口吻写稿。</h3>
-            <p>放入自己的样稿和参考作品，生成一篇口播稿。要换开头，或删掉重复的句子，直接在稿纸上修改。</p>
-            <div class="flow-links"><button data-view="writer" aria-haspopup="dialog">看写稿<svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></button><button data-view="topics" aria-haspopup="dialog">找选题<svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></button><button data-view="record" aria-haspopup="dialog">录入样稿<svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></button></div>
+            <p>AI 分析样稿的结构，学习你的用词和节奏。输入一个选题，一键生成口播稿。再用自己的声音克隆配音，改哪句就重配哪句。</p>
+            <div class="flow-links"><button data-view="writer" aria-haspopup="dialog">一键写稿<svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></button><button data-view="record" aria-haspopup="dialog">分析样稿<svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></button><button data-view="voice-ai" aria-haspopup="dialog">声音克隆<svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></button></div>
           </div>
           <button class="flow-visual voice-still" data-view="writer" aria-label="打开文案库实机图" aria-haspopup="dialog">
             <span class="quote">同一个镜头，为什么切在鼓点上，还是慢了半拍？试着把画面<em>往前挪几帧</em>，让角色落地的瞬间正好压住鼓声。</span>
@@ -202,35 +213,49 @@
         <button class="play-link" data-film="studio" aria-haspopup="dialog"><span><svg class="ic solid" aria-hidden="true"><use href="#Play"/></svg></span>精剪演示 <time>00:32</time></button>
       </div>
       <div class="desks" role="group" aria-label="选择工作台">
-        <button data-desk="latest" aria-pressed="true" aria-controls="tools-latest"><svg class="ic" aria-hidden="true"><use href="#Sparkles"/></svg><span><b>新版</b><small>1.1.94 内测</small></span></button>
+        <button data-desk="picks" aria-pressed="true" aria-controls="tools-picks"><svg class="ic" aria-hidden="true"><use href="#Sparkles"/></svg><span><b>精选</b><small>核心功能</small></span></button>
+        <button data-desk="latest" aria-pressed="false" aria-controls="tools-latest"><svg class="ic" aria-hidden="true"><use href="#Sparkles"/></svg><span><b>新版</b><small>1.1.94 内测</small></span></button>
         <button data-desk="create" aria-pressed="false" aria-controls="tools-create">
-          <svg aria-hidden="true" class="ic"><use href="#Clapperboard"/></svg><span><b>创作台</b><small>出片与特效</small></span>
+          <svg aria-hidden="true" class="ic"><use href="#Clapperboard"/></svg><span><b>创作台</b><small>击杀秀与出片</small></span>
         </button>
         <button data-desk="write" aria-pressed="false" aria-controls="tools-write">
-          <svg aria-hidden="true" class="ic"><use href="#PenLine"/></svg><span><b>文案库</b><small>选题与口播</small></span>
+          <svg aria-hidden="true" class="ic"><use href="#PenLine"/></svg><span><b>文案库</b><small>分析与写稿</small></span>
         </button>
         <button data-desk="find" aria-pressed="false" aria-controls="tools-find">
           <svg aria-hidden="true" class="ic"><use href="#Boxes"/></svg><span><b>素材库</b><small>检索与共享</small></span>
         </button>
         <button data-desk="edit" aria-pressed="false" aria-controls="tools-edit">
-          <svg aria-hidden="true" class="ic"><use href="#SlidersHorizontal"/></svg><span><b>剪辑台</b><small>画布与精剪</small></span>
+          <svg aria-hidden="true" class="ic"><use href="#SlidersHorizontal"/></svg><span><b>剪辑台</b><small>配音与精剪</small></span>
         </button>
       </div>
       <div class="feature-grid">
         <div class="preview">
           <button id="zoom" aria-label="放大当前功能实机图" aria-haspopup="dialog">
-            <img id="screen" src="assets/release/home.jpg" decoding="async" width="1440" height="900" loading="lazy" alt="内测版 · 工程首页">
+            <img id="screen" src="assets/release/desks/highlights.jpg" width="1600" height="960" loading="lazy" decoding="async" alt="精选 · 一键制作击杀秀">
             <span class="expand"><svg aria-hidden="true" class="ic"><use href="#Maximize2"/></svg></span>
           </button>
-          <div class="screen-note"><span id="screen-name" aria-live="polite">内测版 · 工程首页</span><div class="shot-transport">
+          <div class="screen-note"><span id="screen-name" aria-live="polite">精选 · 一键制作击杀秀</span><div class="shot-transport">
               <button id="shot-back" aria-label="上一个功能"><svg class="ic" aria-hidden="true"><use href="#ChevronLeft"/></svg></button>
               <span id="shot-count">01 / 06</span>
               <button id="shot-forward" aria-label="下一个功能"><svg class="ic" aria-hidden="true"><use href="#ChevronRight"/></svg></button>
             </div></div>
-          <p id="version-note">1.1.94 受邀内测版 · 示例工程，具体功能以授权版本为准。</p>
+          <button id="tour-feature" class="text-action" aria-haspopup="dialog" aria-controls="sim-modal">在平台中体验 <svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></button><p id="version-note">1.1.94 受邀内测版 · 示例工程，具体功能以授权版本为准。</p>
         </div>
         <div class="features-body">
-          <div id="tools-latest" class="feature-list length-6" role="group" aria-label="内测版功能" data-section="内测版"><div class="feature">
+          <div id="tools-picks" class="feature-list length-6" role="group" aria-label="核心功能" data-section="精选"><div class="feature">
+        <h3><button data-shot="pick-highlights" data-source="assets/release/desks/highlights.jpg" aria-expanded="true" aria-controls="detail-pick-highlights"><svg class="ic" aria-hidden="true"><use href="#Gamepad2"/></svg><span>一键制作击杀秀</span><svg class="ic chev" aria-hidden="true"><use href="#ChevronDown"/></svg></button></h3>
+        <div class="feature-detail" id="detail-pick-highlights"><p>选好游戏，导入整局录屏，AI 自动挑出击杀镜头，剪成高光集锦。慢放放在哪一枪、切刀留不留原声，都能自己定。</p></div></div><div class="feature">
+        <h3><button data-shot="pick-director" data-source="assets/release/desks/director.jpg" aria-expanded="false" aria-controls="detail-pick-director"><svg class="ic" aria-hidden="true"><use href="#SlidersHorizontal"/></svg><span>按时间点定制</span><svg class="ic chev" aria-hidden="true"><use href="#ChevronDown"/></svg></button></h3>
+        <div class="feature-detail" id="detail-pick-director" hidden><p>在创作台写下「第 8 秒慢放，保留击杀原声，第 12 秒切到下一场」。也可以分段指定片头、正文和片尾的参考画面、时长与风格。</p></div></div><div class="feature">
+        <h3><button data-shot="pick-writer" data-source="assets/release/desks/writer.jpg" aria-expanded="false" aria-controls="detail-pick-writer"><svg class="ic" aria-hidden="true"><use href="#PenLine"/></svg><span>一键生成文案</span><svg class="ic chev" aria-hidden="true"><use href="#ChevronDown"/></svg></button></h3>
+        <div class="feature-detail" id="detail-pick-writer" hidden><p>给 AI 几篇自己的样稿，它会分析开头、用词和叙事节奏，学习你的表达方式。输入选题和时长，一键生成口播稿，再到「我的稿纸」里细改。</p></div></div><div class="feature">
+        <h3><button data-shot="pick-voice-ai" data-source="assets/release/desks/voice-ai.jpg" aria-expanded="false" aria-controls="detail-pick-voice-ai"><svg class="ic" aria-hidden="true"><use href="#AudioLines"/></svg><span>AI 声音克隆</span><svg class="ic chev" aria-hidden="true"><use href="#ChevronDown"/></svg></button></h3>
+        <div class="feature-detail" id="detail-pick-voice-ai" hidden><p>提供自己的录音或已获授权的人声，输入新台词，让 AI 用参考音色配音。修改文案后可以只重配改动的那几句。</p></div></div><div class="feature">
+        <h3><button data-shot="pick-review" data-source="assets/release/desks/review.jpg" aria-expanded="false" aria-controls="detail-pick-review"><svg class="ic" aria-hidden="true"><use href="#ScanSearch"/></svg><span>平台内精剪</span><svg class="ic chev" aria-hidden="true"><use href="#ChevronDown"/></svg></button></h3>
+        <div class="feature-detail" id="detail-pick-review" hidden><p>AI 生成后，在平台内接着剪。把画面提前两帧，对齐配音和字幕，再用关键帧、蒙版和运动曲线微调镜头。</p></div></div><div class="feature">
+        <h3><button data-shot="pick-timeline" data-source="assets/release/desks/timeline.jpg" aria-expanded="false" aria-controls="detail-pick-timeline"><svg class="ic" aria-hidden="true"><use href="#Layers"/></svg><span>一键导出工程</span><svg class="ic chev" aria-hidden="true"><use href="#ChevronDown"/></svg></button></h3>
+        <div class="feature-detail" id="detail-pick-timeline" hidden><p>可以直接导出 MP4 成片，也可以一键导出 AE、剪映或达芬奇工程，回到你熟悉的软件里继续精剪。可导出的工程类型以客户端版本为准。</p></div></div></div>
+          <div id="tools-latest" hidden class="feature-list length-6" role="group" aria-label="内测版功能" data-section="内测版"><div class="feature">
               <h3><button data-shot="project" data-source="assets/release/home.jpg" aria-expanded="true" aria-controls="detail-project"><svg class="ic" aria-hidden="true"><use href="#PanelsTopLeft"/></svg><span>工程首页</span><svg class="ic chev" aria-hidden="true"><use href="#ChevronDown"/></svg></button></h3>
               <div class="feature-detail" id="detail-project"><p>从首页挑选案例或直接输入要求。剪辑台、创作台、视频画布和文案库各有入口，也可以通过微信直连，用手机发送指令。</p></div>
             </div><div class="feature">
@@ -252,19 +277,19 @@
           <div id="tools-create" hidden class="feature-list length-6" role="group" aria-label="创作台功能" data-section="创作台">
             <div class="feature">
               <h3><button data-shot="creator" data-source="assets/release/desks/creator.jpg" aria-expanded="true" aria-controls="detail-creator"><svg aria-hidden="true" class="ic"><use href="#Sparkles"/></svg><span>一键出片</span><svg aria-hidden="true" class="ic chev"><use href="#ChevronDown"/></svg></button></h3>
-              <div class="feature-detail" id="detail-creator"><p>从剪辑台选素材，或直接使用当前时间线。填好本片要求，设定画幅和时长。可以先做分镜预检，再点「一键出片」。</p></div>
+              <div class="feature-detail" id="detail-creator"><p>不会剪辑也能上手。放入素材，用一句话说清楚想做什么，选好画幅和时长。点「一键出片」，AI 就会编排片头、正文和片尾。</p></div>
             </div>
             <div class="feature">
-              <h3><button data-shot="highlights" data-source="assets/release/desks/highlights.jpg" aria-expanded="false" aria-controls="detail-highlights"><svg aria-hidden="true" class="ic"><use href="#Gamepad2"/></svg><span>击杀秀专区</span><svg aria-hidden="true" class="ic chev"><use href="#ChevronDown"/></svg></button></h3>
-              <div class="feature-detail" id="detail-highlights" hidden><p>选三角洲、王者荣耀或其他游戏，再导入录屏。可以自己选慢放和切刀的时机，也可以让 AI 按有效镜头安排。</p></div>
+              <h3><button data-shot="highlights" data-source="assets/release/desks/highlights.jpg" aria-expanded="false" aria-controls="detail-highlights"><svg aria-hidden="true" class="ic"><use href="#Gamepad2"/></svg><span>一键制作击杀秀</span><svg aria-hidden="true" class="ic chev"><use href="#ChevronDown"/></svg></button></h3>
+              <div class="feature-detail" id="detail-highlights" hidden><p>选好游戏，导入整局录屏，AI 自动挑出击杀镜头，剪成高光集锦。慢放放在哪一枪、切刀留不留原声，都能自己定。</p></div>
             </div>
             <div class="feature">
               <h3><button data-shot="split" data-source="assets/release/desks/split.jpg" aria-expanded="false" aria-controls="detail-split"><svg aria-hidden="true" class="ic"><use href="#Split"/></svg><span>一键 AE 点缀</span><svg aria-hidden="true" class="ic chev"><use href="#ChevronDown"/></svg></button></h3>
               <div class="feature-detail" id="detail-split" hidden><p>从剪辑台选成片，或导入本地视频。选择自动点缀或自己挑效果，预览后再把要求交给 Agent。</p></div>
             </div>
             <div class="feature">
-              <h3><button data-shot="director" data-source="assets/release/desks/director.jpg" aria-expanded="false" aria-controls="detail-director"><svg aria-hidden="true" class="ic"><use href="#PanelsTopLeft"/></svg><span>手动编排</span><svg aria-hidden="true" class="ic chev"><use href="#ChevronDown"/></svg></button></h3>
-              <div class="feature-detail" id="detail-director" hidden><p>切到手动模式，分别安排片头、正文和片尾。为每个章节选择参考画面，调整时长和风格。</p></div>
+              <h3><button data-shot="director" data-source="assets/release/desks/director.jpg" aria-expanded="false" aria-controls="detail-director"><svg aria-hidden="true" class="ic"><use href="#PanelsTopLeft"/></svg><span>按时间点定制</span><svg aria-hidden="true" class="ic chev"><use href="#ChevronDown"/></svg></button></h3>
+              <div class="feature-detail" id="detail-director" hidden><p>在创作台写下「第 8 秒慢放，保留击杀原声，第 12 秒切到下一场」。也可以分段指定片头、正文和片尾的参考画面、时长与风格。</p></div>
             </div>
             <div class="feature">
               <h3><button data-shot="check" data-source="assets/release/desks/check.jpg" aria-expanded="false" aria-controls="detail-check"><svg aria-hidden="true" class="ic"><use href="#ListChecks"/></svg><span>剪辑与审片</span><svg aria-hidden="true" class="ic chev"><use href="#ChevronDown"/></svg></button></h3>
@@ -277,16 +302,16 @@
           </div>
           <div id="tools-write" class="feature-list length-3" role="group" aria-label="文案库功能" data-section="文案库" hidden>
             <div class="feature">
-              <h3><button data-shot="writer" data-source="assets/release/desks/writer.jpg" aria-expanded="true" aria-controls="detail-writer"><svg aria-hidden="true" class="ic"><use href="#PenLine"/></svg><span>写口播稿</span><svg aria-hidden="true" class="ic chev"><use href="#ChevronDown"/></svg></button></h3>
-              <div class="feature-detail" id="detail-writer"><p>先选发布平台和赛道，写下主题、受众与目标时长。加入口吻样稿和参考案例，写好的稿件会出现在「我的稿纸」。</p></div>
+              <h3><button data-shot="writer" data-source="assets/release/desks/writer.jpg" aria-expanded="true" aria-controls="detail-writer"><svg aria-hidden="true" class="ic"><use href="#PenLine"/></svg><span>一键生成文案</span><svg aria-hidden="true" class="ic chev"><use href="#ChevronDown"/></svg></button></h3>
+              <div class="feature-detail" id="detail-writer"><p>给 AI 几篇自己的样稿，它会分析开头、用词和叙事节奏，学习你的表达方式。输入选题和时长，一键生成口播稿，再到「我的稿纸」里细改。</p></div>
             </div>
             <div class="feature">
               <h3><button data-shot="topics" data-source="assets/release/desks/topics.jpg" aria-expanded="false" aria-controls="detail-topics"><svg aria-hidden="true" class="ic"><use href="#Lightbulb"/></svg><span>今日选题</span><svg aria-hidden="true" class="ic chev"><use href="#ChevronDown"/></svg></button></h3>
               <div class="feature-detail" id="detail-topics" hidden><p>把「写口播稿」切换到「今日选题」，说明想讲的方向。还可以从「参考主播」和「每日赛道爆款」找切入点。</p></div>
             </div>
             <div class="feature">
-              <h3><button data-shot="record" data-source="assets/release/desks/record.jpg" aria-expanded="false" aria-controls="detail-record"><svg aria-hidden="true" class="ic"><use href="#BookOpenText"/></svg><span>文案录入</span><svg aria-hidden="true" class="ic chev"><use href="#ChevronDown"/></svg></button></h3>
-              <div class="feature-detail" id="detail-record" hidden><p>可以粘贴文案、上传素材或录入作品链接。按本人作品和同行参考分类，再按赛道整理到文案库。</p></div>
+              <h3><button data-shot="record" data-source="assets/release/desks/record.jpg" aria-expanded="false" aria-controls="detail-record"><svg aria-hidden="true" class="ic"><use href="#BookOpenText"/></svg><span>文案分析与学习</span><svg aria-hidden="true" class="ic chev"><use href="#ChevronDown"/></svg></button></h3>
+              <div class="feature-detail" id="detail-record" hidden><p>把样稿存入文案库，按选题、口吻和来源分类。让 AI 分析一篇文案怎样吸引注意、怎样转折，再用学到的结构写新稿。</p></div>
             </div>
           </div>
           <div id="tools-find" class="feature-list length-4" role="group" aria-label="素材库功能" data-section="素材库" hidden>
@@ -307,7 +332,7 @@
               <div class="feature-detail" id="detail-shelf" hidden><p>把本地视频、图片和音频加入素材架。切换到剪辑台或创作台后，在同一个素材架里接着选。</p></div>
             </div>
           </div>
-          <div id="tools-edit" class="feature-list length-6" role="group" aria-label="剪辑台功能" data-section="剪辑台" hidden>
+          <div id="tools-edit" class="feature-list length-7" role="group" aria-label="剪辑台功能" data-section="剪辑台" hidden>
             <div class="feature">
               <h3><button data-shot="agent" data-source="assets/release/desks/agent.jpg" aria-expanded="true" aria-controls="detail-agent"><svg aria-hidden="true" class="ic"><use href="#Sparkles"/></svg><span>全自动 Agent</span><svg aria-hidden="true" class="ic chev"><use href="#ChevronDown"/></svg></button></h3>
               <div class="feature-detail" id="detail-agent"><p>在右侧告诉 Agent 想怎么剪。可以先讨论，也可以直接制作成品。选定时间线片段后，再指定回传位置。</p></div>
@@ -316,7 +341,7 @@
               <h3><button data-shot="asset" data-source="assets/release/desks/asset.jpg" aria-expanded="false" aria-controls="detail-asset"><svg aria-hidden="true" class="ic"><use href="#WandSparkles"/></svg><span>素材生成</span><svg aria-hidden="true" class="ic chev"><use href="#ChevronDown"/></svg></button></h3>
               <div class="feature-detail" id="detail-asset" hidden><p>在「自动剪辑」面板里选择生图、生视频、抠图或音频。填入镜头要求，也可以加上参考图。</p></div>
             </div>
-            <div class="feature">
+            <div class="feature"><h3><button data-shot="voice-ai" data-source="assets/release/desks/voice-ai.jpg" aria-expanded="false" aria-controls="detail-voice-ai"><svg class="ic" aria-hidden="true"><use href="#AudioLines"/></svg><span>AI 声音克隆</span><svg class="ic chev" aria-hidden="true"><use href="#ChevronDown"/></svg></button></h3><div class="feature-detail" hidden id="detail-voice-ai"><p>提供自己的录音或已获授权的人声，输入新台词，让 AI 用参考音色配音。修改文案后可以只重配改动的那几句。</p></div></div><div class="feature">
               <h3><button data-shot="captions" data-source="assets/release/desks/captions.jpg" aria-expanded="false" aria-controls="detail-captions"><svg aria-hidden="true" class="ic"><use href="#Captions"/></svg><span>AI 字幕</span><svg aria-hidden="true" class="ic chev"><use href="#ChevronDown"/></svg></button></h3>
               <div class="feature-detail" id="detail-captions" hidden><p>点时间线上的「AI 字幕」，选取需要识别的音视频片段。识别后可以逐条检查文字和时间。</p></div>
             </div>
@@ -325,12 +350,12 @@
               <div class="feature-detail" id="detail-canvas" hidden><p>从顶部进入视频画布。把镜头想法写进输入框，添加图片和视频参考，在画布里继续编排。</p></div>
             </div>
             <div class="feature">
-              <h3><button data-shot="review" data-source="assets/release/desks/review.jpg" aria-expanded="false" aria-controls="detail-review"><svg aria-hidden="true" class="ic"><use href="#ScanSearch"/></svg><span>手动属性</span><svg aria-hidden="true" class="ic chev"><use href="#ChevronDown"/></svg></button></h3>
-              <div class="feature-detail" id="detail-review" hidden><p>选中时间线片段，调整位置、缩放和透明度。展开图层样式、蒙版和运动曲线，细修画面与转场。</p></div>
+              <h3><button data-shot="review" data-source="assets/release/desks/review.jpg" aria-expanded="false" aria-controls="detail-review"><svg aria-hidden="true" class="ic"><use href="#ScanSearch"/></svg><span>平台内精剪</span><svg aria-hidden="true" class="ic chev"><use href="#ChevronDown"/></svg></button></h3>
+              <div class="feature-detail" id="detail-review" hidden><p>AI 生成后，在平台内接着剪。把画面提前两帧，对齐配音和字幕，再用关键帧、蒙版和运动曲线微调镜头。</p></div>
             </div>
             <div class="feature">
-              <h3><button data-shot="timeline" data-source="assets/release/desks/timeline.jpg" aria-expanded="false" aria-controls="detail-timeline"><svg aria-hidden="true" class="ic"><use href="#Layers"/></svg><span>多轨精剪与导出</span><svg aria-hidden="true" class="ic chev"><use href="#ChevronDown"/></svg></button></h3>
-              <div class="feature-detail" id="detail-timeline" hidden><p>在不同轨道上对齐画面、配音和音效。剪好后可以导出 MP4，需要继续制作动效时可以选择「导出 AEP」。</p></div>
+              <h3><button data-shot="timeline" data-source="assets/release/desks/timeline.jpg" aria-expanded="false" aria-controls="detail-timeline"><svg aria-hidden="true" class="ic"><use href="#Layers"/></svg><span>一键导出工程</span><svg aria-hidden="true" class="ic chev"><use href="#ChevronDown"/></svg></button></h3>
+              <div class="feature-detail" id="detail-timeline" hidden><p>可以直接导出 MP4 成片，也可以一键导出 AE、剪映或达芬奇工程，回到你熟悉的软件里继续精剪。可导出的工程类型以客户端版本为准。</p></div>
             </div>
           </div>
         </div>
@@ -375,22 +400,22 @@
       <div><p class="eyeline">04　/　FAQ</p><h2 id="faq-title">常见问题</h2></div>
       <div class="faq-list">
         <details><summary>新版预览和学员版有什么区别？<svg class="ic" aria-hidden="true"><use href="#Plus"/></svg></summary><div><p>新版展示的是 1.1.94 受邀内测界面。随课附赠 Windows 学员版，功能和权限以实际授权为准。功能导览使用示例工程展示新版界面。精剪演示视频录制于早期版本。</p></div></details>
-        <details><summary>如何下载和激活剪辑台？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>点击“申请下载”，复制幻帧的微信号，添加好友时备注“朗夜帧剪辑台”。联系获取 Windows 版和授权说明后，安装到空文件夹，首次启动时联网输入学员授权码。</p><button class="text-link" aria-haspopup="dialog" data-download aria-controls="contact">申请下载<svg aria-hidden="true" class="ic"><use href="#ChevronRight"/></svg></button></div></details>
+        <details><summary>如何下载和激活剪辑台？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>点击「下载平台客户端」查看 Windows 安装包的开放状态。安装后首次启动时，联网输入学员授权码。需要授权说明可联系幻帧。</p><button class="text-link" aria-haspopup="dialog" data-download aria-controls="client-info">下载平台客户端<svg aria-hidden="true" class="ic"><use href="#ChevronRight"/></svg></button></div></details>
         <details><summary>剪辑台支持哪些设备？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>目前提供 Windows 10 和 Windows 11 的 64 位学员版。手机和 Mac 可以浏览官网、观看案例和复制剪辑指令。</p></div></details>
         <details><summary>只放游戏录像，可以直接出片吗？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>可以。先连接所需的 AI 服务，在创作台放入素材，保留自动模式即可点「一键出片」。做高光集锦也可以到击杀秀专区，只放自己的录像，配乐和参考片都是选填。制作和审片都会使用模型额度。</p></div></details>
         <details><summary>官网能直接生成视频吗？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>视频制作在 Windows 版朗夜帧里完成。官网可以查看实机界面、观看案例和编辑示例指令。成片案例是创作者作品，具体生成效果取决于素材、要求和所用模型。</p></div></details>
         <details><summary>手动剪辑需要连接 AI 吗？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>已激活的剪辑台可以直接手动剪辑。需要 AI 辅助时，再连接相应的服务。AI 服务用量取决于你使用的账号或 API，和学员授权分开计算。</p></div></details>
-        <details><summary>AI 剪完后，还能继续改吗？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>可以。拿到可编辑的分轨版本后，点击“从此版继续”，就能调整素材和切点。如果只返回合成视频，可以拆段重剪，原来的图层已经合在一起。</p></div></details>
+        <details><summary>AI 剪完后，还能继续改吗？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>可以。拿到分轨工程后，在平台时间线上微调切点、配音和字幕，或一键导出 AE、剪映、达芬奇工程继续精剪。如果只拿到合成视频，原有图层已合并。</p></div></details>
         <details><summary>怎样把工程交给别人继续剪？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>在剪辑台左上角依次选择「文件」和「打包工程」。选「工程包含素材」会带上用到的完整原文件，分享前记得检查没剪进成片的画面和声音。双方已有相同素材时，选「仅保存工程」，打开 .lyzproj 后可以重新关联素材。</p><button class="text-link" data-view="exchange" aria-haspopup="dialog">查看打包工程界面<svg aria-hidden="true" class="ic"><use href="#ChevronRight"/></svg></button></div></details>
       </div>
     </div>
   </section>
   <section class="end" aria-labelledby="end-title">
     <img width="82" height="82" alt="" loading="lazy" src="assets/emblem.webp">
-    <h2 id="end-title">朗夜帧剪辑台</h2>
+    <h2 id="end-title">朗夜帧客户端</h2>
     <p>Windows 10 / 11 · 64 位学员版</p>
     <a class="btn movie" href="index.html#plans">查看课程方案</a>
-    <button class="btn primary" data-download aria-haspopup="dialog" aria-controls="contact"><svg aria-hidden="true" class="ic"><use href="#Windows"/></svg>申请下载</button>
+    <button class="btn primary" data-download aria-haspopup="dialog" aria-controls="client-info"><svg aria-hidden="true" class="ic"><use href="#Windows"/></svg>下载平台客户端</button>
   </section>
 </main>
 <footer class="shell">
@@ -452,6 +477,7 @@
     </div>
   </div>
 </dialog>
+<dialog id="sim-modal" aria-label="放大体验朗夜帧平台"></dialog>
 <dialog id="screening" aria-labelledby="screening-name">
   <div class="cinema-head"><div><small>试映室　/　作品拆解</small><h3 id="screening-name">双塔与海岸</h3></div>
     <div class="cinema-arrows"><button id="case-prev" aria-label="上一支作品"><svg class="ic" aria-hidden="true"><use href="#ChevronLeft"/></svg></button><button id="case-next" aria-label="下一支作品"><svg class="ic" aria-hidden="true"><use href="#ChevronRight"/></svg></button>
@@ -481,6 +507,15 @@
       <p id="beat-note" aria-live="polite"></p>
     </div>
   </div>
+</dialog>
+<dialog id="client-info" aria-labelledby="client-title" aria-describedby="client-status">
+  <button class="circle close" aria-label="关闭下载窗口" data-close><svg class="ic" aria-hidden="true"><use href="#X"/></svg></button>
+  <img src="assets/emblem.webp" alt="" width="70" height="70" loading="lazy">
+  <h2 id="client-title">朗夜帧客户端</h2>
+  <p class="system-requirement">Windows 10 / 11 · 64 位</p>
+  <p id="client-status" role="status">安装包暂未开放下载。<br>现在可以先体验平台界面。</p>
+  <a class="btn primary" id="installer" hidden download>下载安装包</a>
+  <a class="btn movie" id="trial-link" href="#experience">在线体验 <svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></a>
 </dialog>
 </body>
 </html>

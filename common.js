@@ -15,19 +15,60 @@ function choose(selector, current) {
 // Every request goes to the same, local contact view.
 const contact = $('#contact');
 const inquiries = {
-  course:'添加微信，备注「AI 剪辑实战课」，咨询课程和报名安排。',
+  course:'添加微信，备注「AI 实战课」，咨询课程和报名安排。',
   basic:'添加微信，备注「基础课程」，咨询 688 元基础课程套餐。',
-  advanced:'添加微信，备注「高级陪跑」，咨询 1688 元高级陪跑套餐。',
+  advanced:'添加微信，备注「高级陪跑」，咨询 3 对 1 教学安排。高级陪跑费用为 1688 元。',
   upgrade:'添加微信，备注「基础学员升级」，确认原报名信息和 1300 元升级补款。',
   download:'添加微信，备注「朗夜帧剪辑台」，领取随课附赠的 Windows 安装包和授权说明。'
 };
-for (const trigger of $$('[data-download],[data-inquiry]')) {
+// Check on demand. Never offer an HTML error page as an installer.
+const clientInfo=$('#client-info');
+const clientFile=$('#installer');
+const statusLine=$('#client-status');
+const installerPath='downloads/LangYeZhen-Setup.exe';
+let checking;
+function stopChecking(){checking?.abort();checking=null;}
+clientInfo.addEventListener('close',stopChecking);
+$('#trial-link').addEventListener('click',()=>clientInfo.close());
+async function showDownloads(){
+  closeMenu();
+  stopChecking();
+  clientFile.hidden=true;
+  clientFile.removeAttribute('href');
+  clientInfo.showModal();
+  const pending='安装包暂未开放下载。现在可以先体验平台界面。';
+  if(location.protocol==='file:'){
+    statusLine.textContent='离线演示不含安装包。现在可以先体验平台界面。';
+    return;
+  }
+  const check=checking=new AbortController();
+  const limit=setTimeout(()=>check.abort(),4600);
+  statusLine.textContent='正在检查 Windows 安装包…';
+  try{
+    const response=await fetch(installerPath,{method:'HEAD',cache:'no-store',redirect:'error',signal:check.signal});
+    if(checking!==check)return;
+    const type=response.headers.get('content-type')||'';
+    const bytes=Number(response.headers.get('content-length'));
+    if(response.status===404||response.status===410){
+      statusLine.textContent=pending;
+    }else if(response.ok && bytes>0 && /^application\/(?:octet-stream|x-msdownload|x-msdos-program|x-ms-dos-executable|x-msi|x-dosexec|vnd\.microsoft\.portable-executable)\b/i.test(type)){
+      statusLine.textContent='安装包已就绪，安装后请使用学员授权码激活。';
+      clientFile.href=installerPath;
+      clientFile.textContent='下载安装包 · '+(bytes/1048576).toFixed(1)+' MB';
+      clientFile.hidden=false;
+    }else statusLine.textContent='安装包暂不可用，请稍后再试。';
+  }catch{
+    if(checking===check)statusLine.textContent='暂时无法检查安装包，请稍后再试。';
+  }finally{clearTimeout(limit)}
+}
+for(const trigger of $$('[data-download]'))trigger.addEventListener('click',showDownloads);
+for (const trigger of $$('[data-inquiry]')) {
   trigger.addEventListener('click', () => {
     closeMenu();
     const reason = trigger.dataset.inquiry || 'download';
     const teacher = trigger.dataset.teacher;
     $('#contact-help').textContent = teacher
-      ? '添加微信，备注「高级陪跑」，咨询' + teacher + '老师的教学安排。三位导师轮流一对一教学，高级陪跑费用为 1688 元。'
+      ? '添加微信，备注「高级陪跑」，咨询' + teacher + '老师的教学安排。高级陪跑提供 3 对 1 指导，费用为 1688 元。'
       : inquiries[reason];
     contact.showModal();
   });

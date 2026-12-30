@@ -105,7 +105,6 @@ function showScreen(index) {
   if (!lightbox.open) lightbox.showModal();
   magnify(false);
 }
-$('#product').addEventListener('click',e => showScreen(screens.findIndex(s=>s.key===e.currentTarget.dataset.activeFrame)));
 $('#zoom').addEventListener('click',() => showScreen(selected));
 $('#prev-shot').addEventListener('click',() => showScreen(showing-1));
 $('#next-shot').addEventListener('click',() => showScreen(showing+1));

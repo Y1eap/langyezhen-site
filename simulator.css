@@ -1,0 +1,109 @@
+/* A desktop display with a real image plane and keyboard-accessible controls. */
+#experience{scroll-margin-top:calc(var(--nav) + 24px);max-width:min(110svh,980px);min-width:0}
+#sim-mount{position:relative;isolation:isolate}
+#sim-mount:before{pointer-events:none;position:absolute;content:"";z-index:-1;inset:-5% -6%;background:radial-gradient(ellipse closest-side at 49% 60%,#7652e142,transparent)}
+.sim-shell{position:relative;isolation:isolate;border:1px solid #aaa8c461;border-radius:clamp(15px,1.2vw,22px);background:linear-gradient(140deg,#20212f,#111119 50%);padding:0 clamp(7px,.68vw,12px) 6px;box-shadow:0 24px 65px -26px #000a,inset 0 1px #ffffff25;container-type:inline-size;overflow:hidden}
+.sim-top,.sim-history,.sim-options,.sim-top button,.sim-help,#sim-tabs,#sim-path{display:flex;align-items:center}
+.sim-top{justify-content:space-between;gap:8px;padding:4px 1px;color:#d8d7e7;min-height:40px}
+.sim-top .ic{width:16px;height:16px}
+.sim-top button{border-radius:8px;gap:7px;padding:0 9px;min-height:34px;color:#d3d0df;font-size:12px;justify-content:center}
+.sim-top button:disabled{opacity:.32;cursor:default}
+.sim-top button:is(:hover,:focus-visible,[aria-pressed=true]):not(:disabled){background:#e8dcff15;color:white}
+#sim-lights[aria-pressed=true] .ic{color:#baadff}
+.sim-history{min-width:0;gap:2px}
+.sim-options{gap:4px}
+.sim-top button,.sim-options,.sim-top .ic{flex-shrink:0}
+#sim-name{font-size:12px;color:#cfbfec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:480;line-height:1.3}
+#sim-name:before{content:"/";margin:0 11px 0 5px;color:#7e7c8a}
+#sim-start[aria-pressed=true]+#sim-name{display:none}
+#sim-expand .ic+.ic,#sim-modal #sim-expand .ic:first-child{display:none}
+#sim-modal #sim-expand .ic+.ic{display:block}
+.sim-window{overflow:hidden;position:relative;width:100%;aspect-ratio:8/5;display:grid;align-items:center;border:1px solid #ffffff24;border-radius:9px;background:#07070b}
+#product{position:relative;width:100%;padding:0;border:none;border-radius:0;aspect-ratio:8/5;cursor:default;background:#07070b;overflow:hidden}
+#product[aria-busy=true]:after{position:absolute;inset:0;content:"";background:linear-gradient(110deg,transparent 33%,#ddd8ff2e,transparent 65%) 90% 0/230% 100%;animation:loadpanel 1s both infinite;pointer-events:none}
+@keyframes loadpanel{to{background-position:-60% 0}}
+#product img{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;object-fit:fill}
+#sim-spots{position:absolute;inset:0}
+#sim-spots button{position:absolute;border-radius:clamp(3px,.8cqi,12px);padding:0;border:0;transition:background .18s,box-shadow .18s;cursor:pointer}
+#sim-spots button[data-locked]{cursor:not-allowed}
+.is-lit #sim-spots button:not([data-locked]){box-shadow:inset 0 0 0 1px #c5b6ffab;background:#a088ff1e}
+#sim-spots button:not([data-locked]):is(:hover,:focus-visible){box-shadow:inset 0 0 0 1.5px #dacfff,inset 0 0 20px #ae8dff33,0 0 13px #846bff33;background:#b29fff1f;outline:0}
+#sim-spots button[data-locked]:focus-visible{outline:1px solid white;outline-offset:-2px}
+#sim-tabs,#sim-path{justify-content:center;gap:3px}
+#sim-tabs{padding:8px 0 6px;border-bottom:1px solid #ffffff13;display:grid;grid-template-columns:repeat(6,1fr)}
+#sim-tabs button,#sim-path button{display:flex;align-items:center;justify-content:center;min-width:0;white-space:nowrap;min-height:32px;border-radius:7px;padding:4px 8px;font-size:clamp(12px,1.95cqi,16px);font-weight:520;line-height:1.3;color:#cac8d6;transition:color .16s,background .16s,box-shadow .16s}
+#sim-tabs button:is(:hover,:focus-visible),#sim-path button:is(:hover,:focus-visible){background:#ffffff0d;color:white}
+#sim-tabs button[aria-pressed=true]{background:linear-gradient(130deg,#4a456d,#363451);color:#f5f1ff;box-shadow:inset 0 0 0 1px #bcacf55e}
+#sim-path{padding-top:5px;flex-wrap:wrap}
+#sim-path button{font-size:clamp(11px,1.8cqi,14px);font-weight:420;color:#afadbf;min-height:31px;padding-inline:clamp(4px,1.15cqi,17px)}
+#sim-path button[aria-pressed=true]{color:#d2baff;background:#ba99ff14}
+.sim-help{font-size:13px;gap:9px;justify-content:center;margin:16px auto 0;color:#c4c1cf}
+.sim-help span{border-left:1px solid #ffffff34;padding-left:11px;margin-left:3px;font-size:12px;color:#a8a4bb}
+.sim-shell button{cursor:pointer}
+.sim-help i{background:#c6afff;width:5px;height:5px;border-radius:50%;box-shadow:0 0 10px #b394ff}
+.sim-toast{position:absolute;left:50%;width:max-content;max-width:92%;bottom:8%;transform:translateX(-50%);text-align:center;padding:10px 17px;border-radius:15px;background:#1b1927f5;border:1px solid #ffffff30;font-size:clamp(12px,2.2cqi,16px);line-height:1.55;color:white;pointer-events:none;box-shadow:0 3px 13px #0908116b}
+#sim-modal{background:transparent;color:white;border:none;box-shadow:none;margin:auto;max-width:none;overflow:auto;max-height:98dvh;padding:0;width:min(96vw,calc((100dvh - 168px) * 1.6),1840px)}
+#sim-modal::backdrop{background:#020205e8;backdrop-filter:blur(8px)}
+#sim-modal #sim-tabs button,#sim-modal #sim-path button{min-height:36px}
+#sim-modal .sim-top button{min-height:38px;font-size:14px}
+#sim-modal #sim-expand{color:white;background:#ffffff1a}
+#sim-modal #sim-name{font-size:14px}
+#sim-mount:empty{aspect-ratio:1.27}
+#sim-export{position:absolute;color:#ededfa;text-align:left;top:8%;right:4%;width:35%;padding:1.45cqi 1.55cqi;background:#171a24f7;border:1px solid #cfd9ff42;border-radius:1.3cqi;font-size:clamp(10px,1.98cqi,18px);box-shadow:0 7px 30px #000b;line-height:1.35}
+#sim-export p{font-size:.78em;color:#aaabc0;margin:1.15cqi .45cqi .4cqi}
+#sim-export button{display:flex;width:100%;padding:.87cqi .48cqi;justify-content:space-between;align-items:center;border-radius:4px;text-align:left;font-size:.95em;cursor:not-allowed}
+#sim-export button:hover{background:#ffffff13}
+#sim-export button span{color:#a19ccb;font-size:.9em}
+#sim-export small{color:#bcbac9;display:block;border-top:1px solid #ffffff24;margin-top:.8cqi;padding-top:1cqi;font-size:.71em}
+#tour-feature{margin-top:12px;font-size:14px}
+.desks{grid-template-columns:repeat(6,minmax(0,1fr))}
+.desks button{gap:8px}
+.desks small{font-size:12px}
+.desks b{font-size:clamp(16px,1.36vw,21px)}
+@media(max-width:1420px){.desks small{display:none}}
+@media(max-width:1100px){.desks button{gap:7px}.desks b{font-size:15px}}
+@media(max-width:900px){
+ #experience{max-width:685px}
+ .feature-list.length-7 .feature-detail{grid-row:4}
+ .feature-list.length-7{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .desks b{font-size:14px}
+ #tour-feature{display:flex;margin:8px 0 2px;min-height:30px}
+ #sim-modal{width:96vw}
+}
+@media(max-width:620px){
+ .desks button{min-width:0;gap:5px;font-size:12px}
+ .desks b{font-size:clamp(12px,3.52vw,15px)}
+ .desks button .ic{width:18px;height:18px}
+ .feature-list.length-7{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .feature-list.length-7 .feature-detail{grid-row:5}
+ .sim-help{margin-top:11px}
+ .studio-intro .studio-hero{gap:18px}
+ #sim-modal{width:98vw}
+ #sim-modal .sim-window{overflow:auto;display:block;aspect-ratio:auto;max-height:56dvh;overscroll-behavior:contain}
+ #sim-modal #product{width:185%;touch-action:pan-x pan-y pinch-zoom}
+ #sim-modal .sim-toast{position:fixed;bottom:16%}
+ #sim-modal #sim-export{width:44%;font-size:13px}
+}
+@container (max-width:550px){
+ .sim-top{padding:2px 0;min-height:35px}
+ .sim-top button{padding:0 5px;font-size:11px;gap:4px}
+ #sim-start span,#sim-lights span{display:none}
+ #sim-start[aria-pressed=true] span{display:inline}
+ #sim-tabs{gap:0;padding:5px 0}
+ #sim-tabs button{font-size:clamp(10px,3.3cqi,14px);padding:3px 1px;min-height:33px}
+ #sim-path{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;padding-top:4px}
+ #sim-path button{font-size:12px;padding:0;min-height:29px}
+ #sim-path:has(button:nth-child(7)),#sim-path:has(button:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}
+ #sim-export{width:57%;top:5%;font-size:clamp(10px,3.47cqi,16px)}
+ #sim-export small{font-size:.8em}
+}
+@media(orientation:landscape) and (max-height:640px){
+ #sim-modal{width:min(96vw,calc((100dvh - 12px) * 1.96))}
+ #sim-modal .sim-shell{display:grid;grid-template-columns:minmax(0,1fr) 122px;padding-bottom:4px}
+ #sim-modal .sim-top{grid-column:1/-1;min-height:27px;padding:0}
+ #sim-modal .sim-top button{min-height:31px}
+ #sim-modal #sim-tabs,#sim-modal #sim-path{display:grid;grid-template-columns:1fr 1fr;padding:2px}
+ #sim-modal #sim-tabs button,#sim-modal #sim-path button{font-size:10.5px;padding:0;min-height:26px}
+ #sim-modal .sim-foot{overflow:auto;max-height:calc(100dvh - 52px)}
+}
+@media(prefers-reduced-motion:reduce){#product[aria-busy=true]:after{display:none}}
