@@ -16,6 +16,17 @@ const screens = [
 ];
 let selected = 0;
 let screenAnimation;
+// Deep links may choose another capture before the gallery comes into view.
+function loadFirstCapture(){
+  if(!screenImage.hasAttribute('src'))screenImage.src=screenImage.dataset.initial;
+  screenImage.loading='eager';
+}
+if('IntersectionObserver' in window){
+  const approach=new IntersectionObserver(([e])=>{
+    if(e.isIntersecting){loadFirstCapture();approach.disconnect()}
+  },{rootMargin:'480px 0px'});
+  approach.observe($('#features'));
+}else loadFirstCapture();
 function selectFeature(button) {
   const group = button.closest('.feature-list');
   const index = shotControls.indexOf(button);
@@ -37,7 +48,7 @@ function selectFeature(button) {
   const {key,title,source} = screens[index];
   screenName.textContent = title;
   screenImage.alt = title;
-  if (!changed) return;
+  if (!changed) {loadFirstCapture();return;}
   screenImage.src = source;
   screenImage.loading='eager';
   if (changed && !motion.matches && screenImage.animate) {
@@ -105,6 +116,33 @@ function showScreen(index) {
   if (!lightbox.open) lightbox.showModal();
   magnify(false);
 }
+// Swiping changes the image only in fit mode. Zoomed content scrolls normally.
+let stillDrag,ignoreTap=false;
+frame.addEventListener('pointerdown',e=>{
+  stillDrag=null;ignoreTap=false;
+  if(e.pointerType!=='touch'||!e.isPrimary||frame.classList.contains('expanded'))return;
+  stillDrag={id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+frame.addEventListener('touchmove',e=>{
+  if(!stillDrag||!e.cancelable||e.touches.length!==1)return;
+  const finger=e.touches[0],dx=Math.abs(finger.clientX-stillDrag.x);
+  if(dx>9&&dx>Math.abs(finger.clientY-stillDrag.y)*1.25)e.preventDefault();
+},{passive:false});
+frame.addEventListener('pointercancel',()=>{stillDrag=null});
+frame.addEventListener('pointerup',e=>{
+  if(stillDrag?.id!==e.pointerId)return;
+  const dx=e.clientX-stillDrag.x,dy=e.clientY-stillDrag.y;
+  stillDrag=null;
+  if(Math.abs(dx)>38&&Math.abs(dx)>1.4*Math.abs(dy)){
+    ignoreTap=true;
+    showScreen(showing+(dx<0?1:-1));
+    window.lySound?.('sweep');
+  }
+});
+frame.addEventListener('click',e=>{
+  if(!ignoreTap||!e.detail)return;
+  e.stopImmediatePropagation();ignoreTap=false;
+},true);
 $('#zoom').addEventListener('click',() => showScreen(selected));
 $('#prev-shot').addEventListener('click',() => showScreen(showing-1));
 $('#next-shot').addEventListener('click',() => showScreen(showing+1));

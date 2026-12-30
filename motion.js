@@ -39,6 +39,12 @@
       tile.setAttribute('aria-hidden',String(tile.hidden||reel&&dist!==0));
       tile.style.zIndex=String(4-far);
       if(tile.hidden)continue;
+      const img=$('img[data-src]',tile);
+      if(img){
+        const source=$('source[data-srcset]',tile);
+        if(source){source.srcset=source.dataset.srcset;delete source.dataset.srcset}
+        img.src=img.dataset.src;delete img.dataset.src;
+      }
       tile.style.setProperty('--shift',dist*(innerWidth>760?99:98)+'%');
       tile.style.setProperty('--z',(-far*Math.min(185,innerWidth*.15))+'px');
       tile.style.setProperty('--tilt',(-dist*18)+'deg');
@@ -163,6 +169,14 @@
       previousProgress=progress;
     }
   }
+  // Defer the large studio backdrop until the panel approaches the viewport.
+  function warmStudio(){studioSection.removeAttribute('data-away')}
+  if('IntersectionObserver' in window){
+    const near=new IntersectionObserver(([e])=>{
+      if(e.isIntersecting){warmStudio();near.disconnect()}
+    },{rootMargin:'480px 0px'});
+    near.observe(studioSection);
+  }else warmStudio();
   function layout(){
     if(innerWidth<=760&&!(innerHeight<=560&&innerWidth>innerHeight)){
       const start=$('.intro-copy').offsetTop+$('.intro-copy').offsetHeight;

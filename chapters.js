@@ -7,6 +7,15 @@
   const count=units.length,wrap=n=>(n+count)%count;
   let selected=-1,hover=0,pinned=false,gesture,suppressClick=false,scrubbing=false;
   const ease='cubic-bezier(.18,.79,.18,1)';
+  const warmStrip=()=>{
+    for(const img of $$('#course img[data-src]')){img.src=img.dataset.src;delete img.dataset.src}
+  };
+  if('IntersectionObserver' in window){
+    const near=new IntersectionObserver(([e])=>{
+      if(e.isIntersecting){warmStrip();near.disconnect()}
+    },{rootMargin:'380px 0px'});
+    near.observe($('#course'));
+  }else warmStrip();
   function swap(src,way,fast){
     for(const ghost of $$('.outgoing',stage))ghost.remove();
     const previous=image.cloneNode();

@@ -107,3 +107,128 @@
  #sim-modal .sim-foot{overflow:auto;max-height:calc(100dvh - 52px)}
 }
 @media(prefers-reduced-motion:reduce){#product[aria-busy=true]:after{display:none}}
+
+/* The media and the selectable regions stay in the same coordinate system. */
+.sim-scale,#sim-tabs .ic{display:none}
+#experience{scroll-margin-top:16px}
+@media (max-width:900px){
+ #sim-modal{overscroll-behavior:contain;max-height:calc(100dvh - var(--top-safe,0px) - var(--bottom-safe,0px) - 12px)}
+ .sim-top button,#sim-modal .sim-top button{min-height:42px;min-width:42px}
+ #sim-shell .sim-top{padding:3px 0}
+ #sim-shell .sim-top .ic{height:18px;width:18px}
+ .sim-top .sim-options{gap:1px}
+ .sim-top #sim-name{font-size:13px}
+ #sim-expand{color:#f1edff}
+ #lightbox #big-frame:not(.expanded){touch-action:pan-y pinch-zoom}
+ #lightbox #big-frame.expanded{touch-action:pan-x pan-y pinch-zoom}
+ #lightbox .bar button{min-height:42px;min-width:42px}
+ .shot-transport button{width:44px;height:44px}
+ .screen-note{line-height:1.45;gap:6px}
+ .shot-transport{gap:5px}
+ #tour-feature{display:inline-flex;margin:4px auto 2px;min-height:44px;align-items:center;font-size:14px}
+ #features #version-note{line-height:1.65;margin-top:4px}
+ #guide [data-command]{font-size:14px;min-height:44px}
+ #guide #prompt{font-size:16px;line-height:1.68}
+ #guide input[type=range]{min-height:44px}
+ #features #zoom,#flow-tabs button{touch-action:pan-y pinch-zoom}
+ #features .feature-detail p{line-height:1.78}
+ .desks button{min-height:64px}
+ .studio-intro .platform{font-size:12px;color:#b1adbf;line-height:1.6}
+ .studio-section .eyeline{font-size:11px}
+}
+@media(max-width:620px) and (orientation:portrait){
+ .tool-site #home.studio-intro{padding-top:clamp(22px,4.5svh,48px);padding-bottom:70px}
+ .studio-intro .studio-hero{gap:21px}
+ .studio-copy .actions{gap:14px}
+ .studio-copy .actions button{font-size:clamp(13px,3.6vw,15px);min-height:46px}
+ .studio-copy .actions #open-sim{padding-inline:clamp(16px,5vw,25px)}
+ .studio-intro .scene-foot{bottom:max(10px,var(--bottom-safe,0px))}
+ #experience{width:100%}
+ #sim-shell{padding:0 8px 8px;border-radius:18px;background:linear-gradient(160deg,#1b1c2a,#101018 75%);border-color:#c4bfec50}
+ #sim-shell .sim-top{gap:3px;height:48px}
+ #sim-shell .sim-history{gap:0;flex:1}
+ #sim-shell .sim-options{flex:0 0 auto}
+ #sim-shell #sim-start{font-size:13px;gap:6px}
+ #sim-shell #sim-name{font-size:13px}
+ #sim-shell #sim-name:before{display:none}
+ #sim-shell .sim-window{border-radius:11px;isolation:isolate}
+ #sim-shell #sim-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:10px 0;border-bottom:1px solid #ffffff14}
+ #sim-shell #sim-tabs button{display:flex;gap:6px;min-height:42px;border-radius:10px;background:#ffffff06;box-shadow:inset 0 0 0 1px #fff1;font-size:clamp(12.5px,3.58vw,15px);color:#e4e3ee;letter-spacing:0;padding:0 2px;font-weight:560}
+ #sim-shell #sim-tabs .ic{display:block;width:16px;height:16px;flex:none;color:#bbb1e7}
+ #sim-shell #sim-tabs [aria-pressed=true]{background:#e6e0ff;color:#1a1135;box-shadow:none}
+ #sim-shell #sim-tabs [aria-pressed=true] .ic{color:#372b65}
+ #sim-shell #sim-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 4px;padding-top:7px}
+ #sim-shell #sim-path:has(:nth-child(7)),#sim-shell #sim-path:has(:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+ #sim-shell #sim-path button{min-height:41px;font-size:clamp(12px,3.48vw,14px);padding:2px;color:#c6c5d6}
+ #sim-shell #sim-path button[aria-pressed=true]{color:#dfd2ff;background:#c3abff1e}
+ #sim-shell #sim-path button:active{background:#ffffff1c}
+ #sim-modal{width:calc(100vw - 16px);border-radius:20px}
+ #sim-modal .sim-shell{overflow:hidden;margin:0}
+ #sim-modal .sim-window{display:flex;align-items:safe center;overflow:auto;touch-action:pan-x pan-y pinch-zoom;height:clamp(156px,calc(100dvh - 340px - var(--top-safe,0px) - var(--bottom-safe,0px)),62dvh);max-height:min(106vw,520px);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9683c780 transparent}
+ #sim-modal #product{flex-shrink:0;width:var(--photo-width,175%);min-width:100%;touch-action:pan-x pan-y pinch-zoom}
+ #sim-modal #sim-spots button{touch-action:pan-x pan-y pinch-zoom}
+ #sim-modal #sim-expand{background:#ffffff12;border-radius:50%}
+ #sim-modal #sim-tabs{padding-top:4px}
+ #sim-modal .sim-scale{display:flex;align-items:center;justify-content:flex-end;gap:0;color:#c4c1d4;margin:4px 0 0}
+ #sim-modal .sim-scale span{margin-right:auto;font-size:12px;padding-left:4px}
+ #sim-modal .sim-scale button{min-width:43px;min-height:43px;color:#e6dfff;font:400 23px/1 Arial;border-radius:12px}
+ #sim-modal .sim-scale button:active{background:#fff2}
+ #sim-modal .sim-scale button:disabled{opacity:.32}
+ #sim-ratio{display:block;min-width:54px;border:1px solid #ffffff22;border-radius:20px;color:#efecff;background:#ffffff0a;padding:6px;font-size:13px;font-variant-numeric:tabular-nums}
+ #sim-modal .sim-toast{position:fixed;bottom:calc(50% - 48px);z-index:7;font-size:14px;padding:12px 16px;max-width:82vw}
+ :is(#sim-mount,#sim-modal [data-fit]) #sim-export:not([hidden]){position:absolute;display:grid;inset:5px;grid-template-columns:1fr 1fr;gap:5px;align-items:center;width:auto;padding:8px 10px;background:#11121bf5;border-radius:10px;font-size:14px}
+ :is(#sim-mount,#sim-modal [data-fit]) #sim-export strong,:is(#sim-mount,#sim-modal [data-fit]) #sim-export small{grid-column:1/-1;text-align:center;margin:0;padding:0;border:none;line-height:1.35}
+ :is(#sim-mount,#sim-modal [data-fit]) #sim-export small{font-size:11px}
+ :is(#sim-mount,#sim-modal [data-fit]) #sim-export p,:is(#sim-mount,#sim-modal [data-fit]) #sim-export button span{display:none}
+ :is(#sim-mount,#sim-modal [data-fit]) #sim-export button{min-height:41px;justify-content:center;background:#ffffff0c;border:1px solid #ffffff14;border-radius:8px;font-size:clamp(12px,3.42vw,14px)}
+ #sim-modal #sim-shell:not([data-fit]) #sim-export{width:clamp(190px,44%,277px);padding:10px;top:3%;right:2%;font-size:14px;border-radius:12px}
+ #sim-modal #sim-export button{min-height:41px;padding:2px 4px}
+ #sim-modal #sim-export small{font-size:11px}
+ #sim-modal #sim-export p{font-size:11px;line-height:1.15}
+ #features .desks b{font-size:clamp(12px,3.5vw,15px);letter-spacing:0}
+ #features .desks button{padding-inline:0}
+ #features #screen-name{font-size:13px}
+ #features .shot-transport{gap:5px}
+ #features .shot-transport button{width:43px;height:43px}
+ #features .screen-note{margin-top:10px}
+ #features .feature-list .feature button[data-shot]{min-height:48px;padding-inline:5px;line-height:1.4}
+ #features .feature-list .feature button[data-shot] span{font-size:clamp(12.5px,3.7vw,15px)}
+ .sim-help{margin-top:14px;font-size:13px}
+ #sim-back:disabled{opacity:.26}
+}
+@media(max-width:365px) and (orientation:portrait){
+ #sim-shell #sim-tabs button{gap:4px;font-size:12.5px}
+ #sim-shell #sim-tabs .ic{height:14px;width:14px}
+ #sim-shell #sim-path button{font-size:12px}
+ #sim-shell #sim-name{font-size:12px}
+ #features .shot-transport{gap:3px}
+ #features .shot-transport button{width:40px;height:40px}
+ #features #screen-name{font-size:12px}
+ #sim-modal #sim-shell:not([data-fit]) #sim-export{padding:6px;top:4px}
+ #sim-modal #sim-export button{min-height:37px}
+ #sim-modal #sim-export small{display:none}
+ #sim-modal #sim-export p{margin:2px}
+ #sim-modal .sim-scale span{font-size:11px}
+}
+@media(max-height:540px) and (orientation:landscape) and (max-width:1050px){
+ #sim-modal{width:min(calc(100% - 2 * var(--safe-x)),calc((100dvh - 10px) * 2.14));border-radius:14px}
+ #sim-modal #sim-shell{display:grid;grid-template-columns:minmax(0,1fr) clamp(128px,26vw,201px);gap:0 6px}
+ #sim-modal .sim-top{min-height:41px;padding:0}
+ #sim-modal .sim-top button{min-height:39px;font-size:12px}
+ #sim-modal .sim-window{height:calc(100dvh - 72px - var(--bottom-safe,0px));min-height:172px;aspect-ratio:auto;max-height:unset;overflow:hidden;display:grid}
+ #sim-modal #product{width:100%;max-width:calc((100dvh - 72px - var(--bottom-safe,0px))*1.6);margin:auto}
+ #sim-modal .sim-foot{max-height:calc(100dvh - 72px - var(--bottom-safe,0px));overscroll-behavior:contain}
+ #sim-modal #sim-tabs button,#sim-modal #sim-path button{font-size:12px;min-height:38px}
+ #sim-modal #sim-export{width:60%;font-size:12px;top:4px}
+ #sim-modal #sim-export button{min-height:31px}
+ #sim-modal #sim-export small{font-size:11px}
+ #sim-modal #sim-export p{margin:0}
+ #lightbox .bar h3{font-size:14px}
+}
+@media(max-width:620px) and (orientation:portrait){
+ #sim-modal [data-fit] .sim-window{max-height:min(64vw,400px)}
+ #sim-modal #sim-shell:not([data-fit]) #sim-export{max-height:calc(100% - 12px);overflow:auto}
+ #sim-modal .sim-scale:has(#sim-less:disabled)>span{font-size:0}
+ #sim-modal .sim-scale:has(#sim-less:disabled)>span:after{content:"轻点 ＋ 放大画面";font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#sim-shell *{animation:none!important;transition:none!important}}

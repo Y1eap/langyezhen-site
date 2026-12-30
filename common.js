@@ -19,47 +19,16 @@ const inquiries = {
   basic:'添加微信，备注「基础课程」，咨询 688 元基础课程套餐。',
   advanced:'添加微信，备注「高级陪跑」，咨询 4 对 1 教学安排。高级陪跑费用为 1688 元。',
   upgrade:'添加微信，备注「基础学员升级」，确认原报名信息和 1300 元升级补款。升级后享受 4 对 1 导师指导。',
-  download:'添加微信，备注「朗夜帧剪辑台」，领取随课附赠的 Windows 安装包和授权说明。'
+  download:'添加微信，备注「朗夜帧剪辑台」，咨询安装问题或会员权益。'
 };
-// Check on demand. Never offer an HTML error page as an installer.
 const clientInfo=$('#client-info');
-const clientFile=$('#installer');
-const statusLine=$('#client-status');
-const installerPath='downloads/LangYeZhen-Setup.exe';
-let checking;
-function stopChecking(){checking?.abort();checking=null;}
-clientInfo.addEventListener('close',stopChecking);
+const pcLink=$('#pc-link');
+pcLink.value=$('#installer').href;
+clientInfo.addEventListener('close',()=>{pcLink.hidden=true});
 $('#trial-link').addEventListener('click',()=>clientInfo.close());
-async function showDownloads(){
+function showDownloads(){
   closeMenu();
-  stopChecking();
-  clientFile.hidden=true;
-  clientFile.removeAttribute('href');
-  clientInfo.showModal();
-  const pending='安装包暂未开放下载。现在可以先体验平台界面。';
-  if(location.protocol==='file:'){
-    statusLine.textContent='离线演示不含安装包。现在可以先体验平台界面。';
-    return;
-  }
-  const check=checking=new AbortController();
-  const limit=setTimeout(()=>check.abort(),4600);
-  statusLine.textContent='正在检查 Windows 安装包…';
-  try{
-    const response=await fetch(installerPath,{method:'HEAD',cache:'no-store',redirect:'error',signal:check.signal});
-    if(checking!==check)return;
-    const type=response.headers.get('content-type')||'';
-    const bytes=Number(response.headers.get('content-length'));
-    if(response.status===404||response.status===410){
-      statusLine.textContent=pending;
-    }else if(response.ok && bytes>0 && /^application\/(?:octet-stream|x-msdownload|x-msdos-program|x-ms-dos-executable|x-msi|x-dosexec|vnd\.microsoft\.portable-executable)\b/i.test(type)){
-      statusLine.textContent='安装包已就绪，安装后请使用学员授权码激活。';
-      clientFile.href=installerPath;
-      clientFile.textContent='下载安装包 · '+(bytes/1048576).toFixed(1)+' MB';
-      clientFile.hidden=false;
-    }else statusLine.textContent='安装包暂不可用，请稍后再试。';
-  }catch{
-    if(checking===check)statusLine.textContent='暂时无法检查安装包，请稍后再试。';
-  }finally{clearTimeout(limit)}
+  if (!clientInfo.open) clientInfo.showModal();
 }
 for(const trigger of $$('[data-download]'))trigger.addEventListener('click',showDownloads);
 for (const trigger of $$('[data-inquiry]')) {
@@ -113,6 +82,7 @@ for (const button of $$('[data-copy]')) {
         label.textContent = '已复制';
       } catch {
         // Clipboard permission may be unavailable in local files and in-app browsers.
+        if(field===pcLink)field.hidden=false;
         field.focus({ preventScroll:true });
         field.select();
         field.setSelectionRange(0, field.value.length);
@@ -127,11 +97,20 @@ for (const button of $$('[data-copy]')) {
 const menu = $('#menu');
 const header = $('#mast');
 const nav = $('#nav');
+const navLayout=matchMedia('(max-width:1050px)');
+const navShade=document.createElement('div');
+navShade.className='menu-shade';
+navShade.setAttribute('aria-hidden','true');
+navShade.hidden=true;
+header.after(navShade);
 const links = $$('#nav a[href^="#"]');
 const sections = links.map(a => $(a.hash));
 const progressLine = $('#timeline');
 function setMenu(expanded) {
   nav.classList.toggle('open', expanded);
+  navShade.hidden=!expanded;
+  document.documentElement.classList.toggle('menu-open',expanded);
+  if(expanded)nav.scrollTop=0;
   menu.setAttribute('aria-expanded', expanded);
   menu.setAttribute('aria-label', expanded ? '收起导航' : '展开导航');
 }
@@ -141,7 +120,7 @@ function closeMenu() {
 menu.addEventListener('click', () => {
   const open = !nav.classList.contains('open');
   setMenu(open);
-  if (open) links.find(a=>a.getClientRects().length)?.focus({ preventScroll:true });
+  if (open) (links.find(a=>a.hasAttribute('aria-current'))||links[0])?.focus({preventScroll:true});
 });
 document.addEventListener('click', e => {
   if (!menu.contains(e.target)) closeMenu();
@@ -155,7 +134,9 @@ document.addEventListener('keydown', e => {
     menu.focus();
   }
 });
-mobile.addEventListener('change',closeMenu);
+navLayout.addEventListener('change',closeMenu);
+window.addEventListener('pageshow',closeMenu);
+window.addEventListener('hashchange',closeMenu);
 let currentSection = -1;
 let sectionTops = [];
 let navHeight = 0, pageHeight = 0;

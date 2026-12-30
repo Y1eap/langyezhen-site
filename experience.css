@@ -536,3 +536,147 @@ dialog{border:1px solid #ffffff20;background:#121216;box-shadow:0 30px 110px #00
 #client-status{color:#d5d5df;font-size:15px;line-height:1.75;text-wrap:balance;margin:21px 0;border-top:1px solid #ffffff18;padding-top:18px}
 #client-info .btn{width:100%;display:flex;justify-content:center;margin-top:10px}
 #client-info .btn[hidden]{display:none}
+
+/* Phone layout: one touch target per action, preserving native zoom and safe areas. */
+.menu-shade,.send-to-pc{display:none}
+@media(max-width:1050px){
+ :root{--top-safe:env(safe-area-inset-top,0px);--bottom-safe:env(safe-area-inset-bottom,0px);--nav:calc(64px + var(--top-safe));--safe-x:max(4.6vw,env(safe-area-inset-right,0px),env(safe-area-inset-left,0px))}
+ #mast .nav-bar{margin-inline:var(--safe-x);padding-top:var(--top-safe);gap:6px}
+ #mast #menu,#mast #sound{display:inline-flex;align-items:center;justify-content:center;width:44px;min-width:44px;height:44px;flex-shrink:0;border-radius:50%}
+ #mast #menu{margin-right:-9px}
+ #mast .brand{min-height:44px;white-space:nowrap}
+ #mast .nav-tools{gap:6px}
+ #mast .btn.small{min-height:38px;padding-inline:15px;font-size:13px}
+ #mast :is(#menu,#sound):active{background:#eeeaff16}
+ #mast:has(#nav.open){background:#0e0e15;box-shadow:none}
+ #mast #nav.open{
+   gap:0;padding:6px var(--safe-x) max(17px,var(--bottom-safe));
+   background:#0e0e15;border-radius:0 0 24px 24px;border:1px solid #ffffff14;border-inline:none;
+   box-shadow:0 18px 38px #0005;overscroll-behavior:contain;scrollbar-width:thin;
+   max-height:calc(100dvh - var(--nav) - 12px);animation:drop-nav .24s var(--ease) both
+ }
+ #mast #nav a{
+   position:relative;display:flex;align-items:center;justify-content:space-between;
+   font-size:16px;font-weight:530;min-height:clamp(48px,7svh,61px);padding-inline:12px;
+   border:0;color:#cccbd6;text-align:left
+ }
+ #mast #nav a+a{border-top:1px solid #fcfaff0d}
+ #mast #nav a[aria-current]{color:#d1c6ff;background:linear-gradient(90deg,#a58aff20,transparent);border-radius:10px;border-color:transparent}
+ #mast #nav a:after{display:block;position:static;width:7px;height:7px;border-top:1.5px solid;border-right:1.5px solid;border-radius:0;transform:rotate(45deg);background:none;box-shadow:none;opacity:.56}
+ #mast #nav a[aria-current]:after{width:6px;height:6px;border-radius:50%;background:#c6b4ff;border:0;box-shadow:0 0 10px #ac93ff;opacity:1}
+ .menu-shade:not([hidden]){position:fixed;inset:0;display:block;z-index:29;background:#0009;touch-action:none}
+ html.menu-open{overflow:hidden}
+ @keyframes drop-nav{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+ :is(button,a,summary):active{opacity:.82}
+ :is(input:not([type=range]),textarea,select){font-size:16px}
+ :is(#client-info,#contact,#lightbox,#player,#screening){max-height:calc(100dvh - var(--top-safe) - var(--bottom-safe) - 18px);overscroll-behavior:contain}
+ :is(#client-info,#contact,.viewer,#lightbox,#screening) .circle.close{width:42px;height:42px;flex-shrink:0}
+ #client-info .close{inset:12px 12px auto auto}
+ #client-info{max-width:min(90vw,430px);padding:28px clamp(16px,5.3vw,30px) 21px;border-radius:23px}
+ #client-info img{width:54px;height:54px;margin-bottom:10px}
+ #client-info h2{font-size:23px}
+ #client-info .system-requirement{letter-spacing:.01em;color:#c4c1d8}
+ #client-status{margin:15px auto;padding-top:13px;font-size:clamp(13px,3.7vw,15px);line-height:1.75}
+ #client-info .btn{font-size:14px;min-height:44px;padding-inline:10px;gap:7px}
+ .send-to-pc{display:block}
+ .send-to-pc button{background:#af9bff17;color:#d9cfff;border:1px solid #b9a0ff4d}
+ #client-info #trial-link{min-height:41px;border:0;background:none;margin-top:4px;color:#e0dcef}
+ #pc-link{width:100%;font-size:16px;background:#050509aa;color:#fff;border:1px solid #cbc0f966;border-radius:9px;padding:9px 10px;margin:9px auto 0}
+ #pc-link[hidden]{display:none}
+ footer.shell{padding-bottom:var(--bottom-safe)}
+}
+@media(max-width:760px){
+ :root{--edge:max(5vw,env(safe-area-inset-left),env(safe-area-inset-right));--shell:calc(100% - 2 * var(--edge))}
+ #mast .brand{font-size:18px;gap:7px}
+ #mast .brand img{width:30px;height:30px}
+ #mast .nav-tools{gap:4px}
+ #mast #sound{margin-inline:-3px 2px}
+ #mast .btn.small{min-height:38px}
+ .btn:hover,.btn:hover .ic{transform:none;box-shadow:none}
+ .btn:active{transform:scale(.975)}
+ #shutter #skip-opening{min-height:44px;right:var(--edge);bottom:max(22px,calc(env(safe-area-inset-bottom) + 10px))}
+ .chapter h2,.studio-section h2{letter-spacing:-.035em}
+ .academy .chapter{padding-block:clamp(45px,6.8svh,68px)}
+ .academy .chapter .eyeline{font-size:11px;margin-bottom:12px}
+ .academy .heading .switch{padding:2px}
+ .academy .heading .switch button{height:40px;width:40px}
+ .academy .heading .switch button .ic{width:18px;height:18px}
+ #works .filters{gap:0;margin-block:15px 12px}
+ #works .filters button{min-height:46px;font-size:clamp(12px,3.56vw,15px);padding-inline:2px}
+ #works .transport .arrow{height:44px;width:44px}
+ #works .transport .track{min-height:44px}
+ #works #now-title{font-size:18px}
+ #works #now-kind{font-size:13px}
+ #works .duration{font-size:12px}
+ .academy footer.shell{min-height:calc(84px + var(--bottom-safe));gap:6px}
+ #client-info,#contact{max-height:calc(100dvh - 16px - var(--top-safe) - var(--bottom-safe))}
+ #contact input#wechat{font-size:16px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .academy #home{min-height:max(565px,100svh);padding-top:calc(var(--nav) + clamp(22px,6.1svh,65px))}
+ .academy #main-title{font-size:clamp(30px,min(10.45vw,5.45svh),61px);letter-spacing:-.038em}
+ .academy #main-title span{font-size:1.25em;line-height:1.13}
+ .academy #main-title i{height:.82em;background-size:105% 1px}
+ .academy #main-title i:before,.academy #main-title i:after{width:.405em;height:1.5px}
+ .academy .intro-copy .blurb{font-size:clamp(12px,3.57vw,16px);line-height:1.77;margin-top:clamp(14px,2.45svh,24px);letter-spacing:0;color:#cbcad7}
+ .academy .intro-copy .actions{margin-top:clamp(16px,2.83svh,27px);gap:clamp(9px,2.8vw,18px);flex-wrap:nowrap}
+ .academy .intro-copy :is(.btn,.hero-course,.play-link){min-height:46px;font-size:clamp(12.5px,3.55vw,15.5px);gap:6px;white-space:nowrap}
+ .academy .intro-copy :is(.btn,.hero-course){padding-inline:clamp(11px,4.3vw,25px)}
+ .academy .intro-copy .btn svg{width:16px;height:16px}
+ .academy .intro-copy .play-link{margin:0}
+ .academy .intro-copy .play-link span{width:25px;height:25px}
+ .academy .scene-foot{bottom:max(8px,var(--bottom-safe))}
+ .academy #touch-hint,.academy .scroll-next{min-height:44px;font-size:12px;color:#c3c0d1}
+ .academy .scroll-next{display:inline-flex;align-items:center}
+}
+@media(max-width:369px){
+ #mast .brand{font-size:16px;gap:5px}
+ #mast .brand img{width:27px;height:27px}
+ #mast .btn.small{font-size:12px;padding-inline:12px}
+ #mast .nav-tools{gap:2px}
+ #mast .btn.small .ic{display:none}
+ .academy .intro-copy .actions{gap:9px}
+ .academy .intro-copy .btn,.academy .intro-copy .hero-course{padding-inline:11px}
+ .academy .intro-copy .play-link span{width:22px;height:22px}
+ #works #now-kind{font-size:11px}
+ #works .filters button{padding-inline:0}
+ .academy footer.shell{column-gap:4px;flex-wrap:wrap}
+}
+@media(max-width:760px) and (max-height:710px) and (orientation:portrait){
+ .academy #home{padding-top:calc(var(--nav) + clamp(11px,calc(18svh - 90px),29px))}
+ .academy .scene-foot{bottom:var(--bottom-safe)}
+ .academy .intro-copy .blurb{margin-top:11px;line-height:1.62}
+ .academy .intro-copy .actions{margin-top:14px}
+ .academy .intro-copy:has(#main-title) :is(.btn,.hero-course,.play-link){min-height:44px}
+}
+@media(max-width:1050px) and (orientation:landscape) and (max-height:560px){
+ :root{--nav:calc(52px + var(--top-safe))}
+ #mast .nav-tools{gap:8px}
+ #mast #nav.open{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+ #mast #nav a{min-height:46px}
+ #mast .brand{font-size:17px;gap:6px}
+ #mast .brand img{width:29px;height:29px}
+ #mast .btn.small{min-height:36px}
+ .academy .intro-copy{margin-left:var(--safe-x);width:46vw}
+ .academy .intro-copy .actions{gap:8px}
+ .academy .intro-copy :is(.btn,.hero-course,.play-link){min-height:40px;font-size:clamp(11px,1.49vw,13px);gap:5px}
+ .academy .intro-copy :is(.btn,.hero-course){padding-inline:10px}
+ .academy .intro-copy .btn svg{width:14px;height:14px}
+ .academy .intro-copy .blurb{letter-spacing:0}
+ .academy #render{top:54%;left:72.5%;width:min(56vw,118svh)}
+ #client-info img,#contact>img{display:none}
+ #client-info{padding-block:15px;max-width:min(92vw,520px)}
+ #client-info h2{font-size:20px}
+ #client-info #client-status{margin-block:9px;line-height:1.45;padding-top:9px}
+ #client-info .btn{min-height:40px}
+}
+@media(max-width:660px) and (orientation:landscape) and (max-height:560px){
+ .academy .intro-copy{width:52vw}
+ .academy #render{width:48vw;left:76%}
+ .academy .intro-copy .btn svg{display:none}
+ .academy .intro-copy .play-link span{width:19px;height:19px}
+}
+@media(prefers-reduced-motion:reduce){
+ #mast #nav.open{animation:none}
+ .academy #touch-hint{display:none}
+}

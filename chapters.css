@@ -251,3 +251,55 @@
  #space-preview{border-radius:9px}
  #space-preview.expanded .screen-bounds{transform:scale(2.35)}
 }
+
+/* Thumb-height controls with the same chapter rhythm on small screens. */
+@media(max-width:760px){
+ .academy #course .study .description{margin-top:16px;font-size:15px;line-height:1.75}
+ #course .study .description br{display:none}
+ #course #unit-preview{margin-top:18px}
+ #course .unit-art{border-radius:16px}
+ #course #try-unit{min-height:44px;bottom:10px;left:10px}
+ #course .lesson-strip{height:44px;margin-block:10px}
+ #course .lesson-frames{height:100%}
+ #course #unit-note{font-size:14px;min-height:3.2em;line-height:1.65;color:#c4c3d2}
+ #course .unit-name strong{font-size:clamp(15px,4.35vw,19px)}
+ .academy .unit-arrows button{min-width:44px;min-height:44px}
+ #course .chapters .lesson-play{min-height:40px;padding-inline:11px}
+ #course .chapters .lesson-more p{font-size:13px}
+ #course .chapters h3 button{min-height:55px}
+ #course .chapters h3 button span{font-size:17px}
+ #course .two{gap:12px}
+ #studio .pad-badges button,#studio #loops-toggle,#studio #desk-return,#studio #desk-magnify,#studio #open-example,#studio #next-example,#studio .go-release{min-height:40px}
+ #studio #loops-toggle{min-width:40px}
+ #studio .pad-detail{font-size:13px;line-height:1.65}
+ #studio .pad-detail a{min-height:42px}
+ #studio .release-caption{font-size:12px;line-height:1.65;text-wrap:pretty}
+ #mentors .mentor-position{font-size:13px}
+ #mentors .two{gap:12px}
+ #mentors .description{margin-top:17px;line-height:1.8}
+ #mentors .text-action{min-height:44px;margin-top:8px}
+ #mentors .mentor-deck{height:clamp(176px,48vw,210px)}
+ #mentors .mentor-deck button{gap:17px}
+ #mentors .mentor-rail{margin-top:5px;gap:20px}
+ #plans .option-strip,#faq .option-strip{display:flex;width:100%;min-width:0;max-width:460px}
+ #plans .option-strip button,#faq .option-strip button{min-height:42px;font-size:14px;padding-inline:6px;flex:1 0 auto}
+ #plans .rates{margin-top:23px;gap:18px}
+ #plans .rates li{font-size:14px;line-height:1.66}
+ #plans .rates h3{font-size:22px}
+ #plans .rates .btn,#plans .rate-extra .btn{min-height:48px}
+ #plans .text-action{min-height:44px}
+ #plans .upgrade{font-size:14px}
+ #faq .topics{margin-top:19px}
+ #faq .faq-list summary{font-size:clamp(15px,4.1vw,17px);padding-block:18px}
+ #faq .faq-list p{line-height:1.85}
+ #faq .faq-list .text-link{min-height:44px}
+}
+@media(max-width:355px){
+ #studio .command-tools button{font-size:11.5px;padding-inline:6px}
+ #course .unit-name{gap:6px}
+ #course .unit-transport{gap:4px}
+ #course .unit-name strong{font-size:14px}
+ #course .unit-transport .unit-arrows{gap:5px}
+ #course .chapters .lesson-more p{font-size:12px}
+ #plans .option-strip button,#faq .option-strip button{font-size:13px}
+}

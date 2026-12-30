@@ -41,6 +41,7 @@
     canvas:['视频画布','assets/release/desks/canvas.jpg','canvas']
   };
   const workspaces={timeline:'剪辑台',creator:'创作台',writer:'文案库','voice-ai':'配音',library:'素材库',canvas:'视频画布'};
+  const symbols={timeline:'SlidersHorizontal',creator:'Clapperboard',writer:'PenLine','voice-ai':'AudioLines',library:'Boxes',canvas:'PanelsTopLeft'};
   const options={
     home:{highlights:'一键击杀秀',allround:'全能 Agent',screenings:'试映室',breakdown:'作品拆解',compare:'拉片对照',community:'创作者分享'},
     create:{creator:'一键出片',highlights:'击杀秀',director:'分段定制',split:'AE 点缀',covers:'作品封面',check:'出片设置'},
@@ -69,6 +70,12 @@
     const remember=holder.contains(oldFocus)?oldFocus.dataset.sim:null;
     const children=Object.entries(entries).map(([key,label])=>{
       const button=item(key,label);
+      if(holder.id==='sim-tabs'&&symbols[key]){
+        const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+        const use=document.createElementNS(svg.namespaceURI,'use');
+        svg.setAttribute('aria-hidden','true');svg.setAttribute('class','ic');
+        use.setAttribute('href','#'+symbols[key]);svg.append(use);button.prepend(svg);
+      }
       button.setAttribute('aria-pressed',String(selected(key)));
       return button;
     });
@@ -185,12 +192,35 @@
     }
     layer.replaceChildren(...targets);
   }
+  // The photograph and its click targets share one scrollable image plane.
+  const portrait=matchMedia('(max-width:620px) and (orientation:portrait)');
+  const win=$('.sim-window',shell),steps=[100,140,175,220,275,325];
+  let zoomLevel=2;
+  function scaleTo(level,keepCenter=true){
+    const x=(win.scrollLeft+win.clientWidth/2)/Math.max(1,win.scrollWidth);
+    const y=(win.scrollTop+win.clientHeight/2)/Math.max(1,win.scrollHeight);
+    zoomLevel=Math.min(steps.length-1,Math.max(0,level));
+    const width=steps[zoomLevel]+'%';
+    shell.style.setProperty('--photo-width',width);
+    shell.toggleAttribute('data-fit',zoomLevel===0);
+    $('#sim-ratio').textContent=width;
+    $('#sim-fit').setAttribute('aria-label',zoomLevel?'适应窗口，当前 '+width:'放大查看');
+    $('#sim-less').disabled=zoomLevel===0;
+    $('#sim-more').disabled=zoomLevel===steps.length-1;
+    if(keepCenter){
+      win.scrollLeft=x*win.scrollWidth-win.clientWidth/2;
+      win.scrollTop=y*win.scrollHeight-win.clientHeight/2;
+    }else frameView(current);
+  }
+  $('#sim-less').onclick=()=>scaleTo(zoomLevel-1);
+  $('#sim-more').onclick=()=>scaleTo(zoomLevel+1);
+  $('#sim-fit').onclick=()=>scaleTo(zoomLevel?0:2,false);
+  portrait.addEventListener('change',()=>{if(modal.open)requestAnimationFrame(()=>scaleTo(zoomLevel,false))});
   function frameView(id){
-    const win=$('.sim-window',shell);
-    if(!modal.open||win.scrollWidth<=win.clientWidth)return;
-    const fraction=id==='export'?1:['review','agent','check','voice-ai','captions','exchange'].includes(id)?.5:0;
+    if(!modal.open||!portrait.matches)return;
+    const fraction=id==='export'?1:['project','creator','highlights','timeline','review','agent','check','voice-ai','captions','exchange','director','writer','library','canvas'].includes(id)?.5:0;
     win.scrollLeft=(win.scrollWidth-win.clientWidth)*fraction;
-    win.scrollTop=0;
+    win.scrollTop=id==='project'?Math.max(0,(win.scrollHeight-win.clientHeight)*.28):0;
   }
   function render(id){
     current=id;
@@ -240,15 +270,19 @@
   function openBig(){
     if(modal.open)return;
     lastFocus=document.activeElement;
+    mount.style.minHeight=mount.offsetHeight+'px';
     modal.append(shell);
     modal.showModal();
-    frameView(current);
+    scaleTo(2,false);
     expand.setAttribute('aria-label','退出放大');
     expand.title='退出放大';
     expand.focus({preventScroll:true});
   }
   modal.addEventListener('close',()=>{
     mount.append(shell);
+    mount.style.minHeight='';
+    win.scrollTop=win.scrollLeft=0;
+    shell.removeAttribute('data-fit');
     expand.setAttribute('aria-label','放大体验');
     expand.title='放大体验';
     lastFocus?.focus({preventScroll:true});

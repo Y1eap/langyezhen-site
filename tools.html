@@ -9,20 +9,20 @@
   <link rel="icon" type="image/webp" href="assets/compact/emblem.webp">
   <link rel="preload" as="image" href="assets/release/home.jpg" fetchpriority="high">
   <script src="shutter-gate.js?v=stardust1"></script>
-<link rel="stylesheet" href="shutter.css?v=stardust1">
+<link rel="stylesheet" href="shutter.css?v=pocket1">
 <link rel="stylesheet" href="base.css">
-  <link rel="stylesheet" href="experience.css?v=alloy1">
-  <link rel="stylesheet" href="studio.css">
-  <script src="common.js?v=stardust1" defer></script>
-  <script src="workbench.js" defer></script>
+  <link rel="stylesheet" href="experience.css?v=pocket1">
+  <link rel="stylesheet" href="studio.css?v=pocket1">
+  <script src="common.js?v=pocket1" defer></script>
+  <script src="workbench.js?v=pocket1" defer></script>
   <script src="sensory.js" defer></script>
-  <script src="studio.js" defer></script>
-  <link rel="stylesheet" href="simulator.css">
-  <script src="simulator.js" defer></script>
-  <link rel="stylesheet" href="showcase.css">
-  <script src="showcase.js" defer></script>
-<script src="premieres.js?v=stardust1" defer></script>
-<script src="shutter.js?v=stardust1" defer></script>
+  <script src="studio.js?v=pocket1" defer></script>
+  <link rel="stylesheet" href="simulator.css?v=pocket1">
+  <script src="simulator.js?v=pocket1" defer></script>
+  <link rel="stylesheet" href="showcase.css?v=pocket1">
+  <script src="showcase.js?v=pocket1" defer></script>
+<script src="premieres.js?v=pocket1" defer></script>
+<script src="shutter.js?v=pocket1" defer></script>
 </head>
 <body class="tool-site">
 <div id="shutter" aria-label="朗夜帧开场">
@@ -82,7 +82,7 @@
       <a class="return-course" href="index.html#studio">返回课程</a>
     </nav>
     <div class="nav-tools"><button id="sound" aria-label="交互音效" aria-pressed="false" title="开启音效"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="sound-label">音效关</span></button>
-      <button class="btn small" data-download aria-haspopup="dialog" aria-controls="client-info">下载客户端</button>
+      <button class="btn small" data-download aria-haspopup="dialog" aria-controls="client-info">下载公开版</button>
       <button id="menu" aria-label="展开导航" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" class="ic"><use href="#Menu"/></svg><svg aria-hidden="true" class="ic"><use href="#X"/></svg></button>
     </div>
   </div>
@@ -111,7 +111,7 @@
                 <b id="sim-name" aria-live="polite"></b>
               </div>
               <div class="sim-options">
-                <button id="sim-lights" aria-pressed="false" title="显示可点击区域"><svg class="ic" aria-hidden="true"><use href="#ScanSearch"/></svg><span>显示热点</span></button>
+                <button id="sim-lights" aria-label="标出可点击区域" aria-pressed="false" title="显示可点击区域"><svg class="ic" aria-hidden="true"><use href="#ScanSearch"/></svg><span>显示热点</span></button>
                 <button id="sim-expand" aria-label="放大体验" title="放大体验" aria-controls="sim-modal"><svg class="ic" aria-hidden="true"><use href="#Maximize2"/></svg><svg class="ic" aria-hidden="true"><use href="#X"/></svg></button>
               </div>
             </div>
@@ -131,6 +131,12 @@
                 </div>
               </div>
               <div class="sim-toast" role="status" hidden></div>
+            </div>
+            <div class="sim-scale" role="group" aria-label="预览缩放">
+              <span>拖动画面查看细节</span>
+              <button id="sim-less" aria-label="缩小画面">−</button>
+              <button id="sim-fit" aria-label="适应窗口" title="适应窗口"><output id="sim-ratio" aria-live="polite">175%</output></button>
+              <button id="sim-more" aria-label="放大画面">+</button>
             </div>
             <div class="sim-foot">
               <nav id="sim-tabs" aria-label="切换体验工作台"></nav>
@@ -232,7 +238,7 @@
       <div class="feature-grid">
         <div class="preview">
           <button id="zoom" aria-label="放大当前功能实机图" aria-haspopup="dialog">
-            <img id="screen" src="assets/release/desks/highlights.jpg" width="1600" height="960" loading="lazy" decoding="async" alt="精选 · 一键制作击杀秀">
+            <img id="screen" data-initial="assets/release/desks/highlights.jpg" width="1600" height="960" loading="lazy" decoding="async" alt="精选 · 一键制作击杀秀">
             <span class="expand"><svg aria-hidden="true" class="ic"><use href="#Maximize2"/></svg></span>
           </button>
           <div class="screen-note"><span id="screen-name" aria-live="polite">精选 · 一键制作击杀秀</span><div class="shot-transport">
@@ -400,12 +406,12 @@
     <div class="shell questions">
       <div><p class="eyeline">04　/　FAQ</p><h2 id="faq-title">常见问题</h2></div>
       <div class="faq-list">
-        <details><summary>新版预览和学员版有什么区别？<svg class="ic" aria-hidden="true"><use href="#Plus"/></svg></summary><div><p>新版展示的是 1.1.94 受邀内测界面。随课附赠 Windows 学员版，功能和权限以实际授权为准。功能导览使用示例工程展示新版界面。精剪演示视频录制于早期版本。</p></div></details>
-        <details><summary>如何下载和激活剪辑台？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>点击「下载平台客户端」查看 Windows 安装包的开放状态。安装后首次启动时，联网输入学员授权码。需要授权说明可联系幻帧。</p><button class="text-link" aria-haspopup="dialog" data-download aria-controls="client-info">下载平台客户端<svg aria-hidden="true" class="ic"><use href="#ChevronRight"/></svg></button></div></details>
-        <details><summary>剪辑台支持哪些设备？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>目前提供 Windows 10 和 Windows 11 的 64 位学员版。手机和 Mac 可以浏览官网、观看案例和复制剪辑指令。</p></div></details>
+        <details><summary>在线体验和公开版有什么区别？<svg class="ic" aria-hidden="true"><use href="#Plus"/></svg></summary><div><p>在线体验使用示例工程展示剪辑工具。下载 Windows 公开版后，就能用自己的素材剪辑、保存工程和导出成片。部分演示录制于早期版本。</p></div></details>
+        <details><summary>如何下载和登录剪辑台？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>点击「下载公开版」，解压后运行安装器，验证邮箱即可使用基础功能，无需授权码。新账号初始积分为 0，VIP 功能需开通会员。老学员请使用原邮箱，未开通的权益可联系老师登记。</p><button class="text-link" aria-haspopup="dialog" data-download aria-controls="client-info">下载公开版<svg aria-hidden="true" class="ic"><use href="#ChevronRight"/></svg></button></div></details>
+        <details><summary>剪辑台支持哪些设备？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>目前提供 Windows 10 和 Windows 11 的 64 位公开版。手机和 Mac 可以浏览官网、观看案例和复制剪辑指令。</p></div></details>
         <details><summary>只放游戏录像，可以直接出片吗？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>可以。先连接所需的 AI 服务，在创作台放入素材，保留自动模式即可点「一键出片」。做高光集锦也可以到击杀秀专区，只放自己的录像，配乐和参考片都是选填。制作和审片都会使用模型额度。</p></div></details>
         <details><summary>官网能直接生成视频吗？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>视频制作在 Windows 版朗夜帧里完成。官网可以查看实机界面、观看案例和编辑示例指令。成片案例是创作者作品，具体生成效果取决于素材、要求和所用模型。</p></div></details>
-        <details><summary>手动剪辑需要连接 AI 吗？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>已激活的剪辑台可以直接手动剪辑。需要 AI 辅助时，再连接相应的服务。AI 服务用量取决于你使用的账号或 API，和学员授权分开计算。</p></div></details>
+        <details><summary>手动剪辑需要连接 AI 吗？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>手动剪辑不消耗 AI 积分。使用朗夜帧 AI 时，按实际用量扣除积分。连接自己的模型时，费用由对应服务商结算。</p></div></details>
         <details><summary>AI 剪完后，还能继续改吗？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>可以。拿到分轨工程后，在平台时间线上微调切点、配音和字幕，或一键导出 AE、剪映、达芬奇工程继续精剪。如果只拿到合成视频，原有图层已合并。</p></div></details>
         <details><summary>怎样把工程交给别人继续剪？<svg aria-hidden="true" class="ic"><use href="#Plus"/></svg></summary><div><p>在剪辑台左上角依次选择「文件」和「打包工程」。选「工程包含素材」会带上用到的完整原文件，分享前记得检查没剪进成片的画面和声音。双方已有相同素材时，选「仅保存工程」，打开 .lyzproj 后可以重新关联素材。</p><button class="text-link" data-view="exchange" aria-haspopup="dialog">查看打包工程界面<svg aria-hidden="true" class="ic"><use href="#ChevronRight"/></svg></button></div></details>
       </div>
@@ -413,10 +419,10 @@
   </section>
   <section class="end" aria-labelledby="end-title">
     <img width="82" height="82" alt="" loading="lazy" src="assets/emblem.webp">
-    <h2 id="end-title">朗夜帧客户端</h2>
-    <p>Windows 10 / 11 · 64 位学员版</p>
+    <h2 id="end-title">朗夜帧公开版</h2>
+    <p>Windows 10 / 11 · 64 位 · 邮箱登录</p>
     <a class="btn movie" href="index.html#plans">查看课程方案</a>
-    <button class="btn primary" data-download aria-haspopup="dialog" aria-controls="client-info"><svg aria-hidden="true" class="ic"><use href="#Windows"/></svg>下载平台客户端</button>
+    <button class="btn primary" data-download aria-haspopup="dialog" aria-controls="client-info"><svg aria-hidden="true" class="ic"><use href="#Windows"/></svg>下载公开版</button>
   </section>
 </main>
 <footer class="shell">
@@ -427,7 +433,7 @@
   <button class="circle close" data-close aria-label="关闭联系方式"><svg aria-hidden="true" class="ic"><use href="#X"/></svg></button>
   <img width="68" height="68" src="assets/emblem.webp" alt="">
   <h2 id="contact-title">联系幻帧</h2>
-  <p id="contact-help">添加我的微信，备注“朗夜帧剪辑台”，<br>获取安装包和授权说明。</p>
+  <p id="contact-help">添加我的微信，备注“朗夜帧剪辑台”，<br>咨询安装问题或会员权益。</p>
   <div class="account">
     <label for="wechat">微信号</label>
     <input readonly id="wechat" spellcheck="false" autocomplete="off" value="Hznb-64">
@@ -512,10 +518,14 @@
 <dialog id="client-info" aria-labelledby="client-title" aria-describedby="client-status">
   <button class="circle close" aria-label="关闭下载窗口" data-close><svg class="ic" aria-hidden="true"><use href="#X"/></svg></button>
   <img src="assets/emblem.webp" alt="" width="70" height="70" loading="lazy">
-  <h2 id="client-title">朗夜帧客户端</h2>
-  <p class="system-requirement">Windows 10 / 11 · 64 位</p>
-  <p id="client-status" role="status">安装包暂未开放下载。<br>现在可以先体验平台界面。</p>
-  <a class="btn primary" id="installer" hidden download>下载安装包</a>
+  <h2 id="client-title">朗夜帧公开版</h2>
+  <p class="system-requirement">Windows 10 / 11 · 64 位 · v1.1.97</p>
+  <p id="client-status" role="status">解压后运行安装器，用邮箱验证码登录。<br>首次下载约 2.00 GB，支持断点续传。<br>基础功能免费，老学员请用原邮箱。</p>
+  <a class="btn primary" id="installer" href="https://langyezhen.cn/downloads/LangYeZhen-Public-1.1.97-Win64.zip" download>下载在线安装包 · 1.11 MB</a>
+  <div class="send-to-pc">
+    <button type="button" class="btn" data-copy="pc-link"><span aria-live="polite">复制下载链接，发到电脑</span></button>
+    <input type="text" id="pc-link" aria-label="Windows 下载链接" readonly hidden>
+  </div>
   <a class="btn movie" id="trial-link" href="#experience">在线体验 <svg class="ic" aria-hidden="true"><use href="#ArrowRight"/></svg></a>
 </dialog>
 </body>
