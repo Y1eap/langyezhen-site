@@ -3,7 +3,7 @@
   const get=id=>document.getElementById(id);
   const {create,choices}=window.LYIntro;
   const controls=get('list'),host=get('ident'),seek=get('seek'),movie=get('media');
-  const thumbs=['assets/show-a.jpg', 'assets/show-b.jpg', 'assets/show-c.jpg', 'assets/show-d.jpg', 'assets/show-e.jpg', 'assets/show-f.jpg', 'assets/show-g.jpg', 'assets/show-h.jpg', 'assets/show-i.jpg', 'assets/show-j.jpg', 'assets/show-k.jpg', 'assets/show-l.jpg', 'assets/show-m.jpg', 'assets/show-n.jpg'];
+  const thumbs=['assets/show-o.jpg', 'assets/show-a.jpg', 'assets/show-b.jpg', 'assets/show-c.jpg', 'assets/show-d.jpg', 'assets/show-e.jpg', 'assets/show-f.jpg', 'assets/show-g.jpg', 'assets/show-h.jpg', 'assets/show-i.jpg', 'assets/show-j.jpg', 'assets/show-k.jpg', 'assets/show-l.jpg', 'assets/show-m.jpg', 'assets/show-n.jpg'];
   const buttons=choices.map((it,i)=>{
     const b=document.createElement('button');
     b.className='take';
@@ -12,7 +12,7 @@
     b.onclick=()=>select(i,true);
     controls.append(b);return b;
   });
-  const groups={first:choices.slice(0,6),new:choices.slice(6)};
+  const groups={first:choices.slice(1,7),new:[choices[0],...choices.slice(7)]};
   const toggles=[...document.querySelectorAll('[data-group]')];
   let group='new';
   function changeSet(key){
@@ -33,7 +33,7 @@
   }
   let current=0,ident,playing=false,reel=false,frame=0,timer=0,t=0,speed=1,base=0;
   function draw(p){
-    t=p;ident.seek(t);
+    t=p;if(playing&&ident.paint)ident.paint(t);else ident.seek(t);
     get('elapsed').textContent=(p*ident.choice.ms/1000).toFixed(2);
     seek.value=Math.round(p*1000);
     seek.style.setProperty('--progress',(p*100)+'%');
@@ -48,13 +48,14 @@
   }
   function pause(cancel=true){
     clearTimeout(timer);cancelAnimationFrame(frame);
+    ident?.pause?.();
     if(cancel)reel=false;
     playing=false;
     renderState();
   }
   function run(now){
     if(!playing)return;
-    draw(Math.min(1,Math.max(0,(now-base)*speed/ident.choice.ms)));
+    draw(ident.progress?ident.progress():Math.min(1,Math.max(0,(now-base)*speed/ident.choice.ms)));
     if(t<1)frame=requestAnimationFrame(run);
     else if(reel&&sibling(1)>current){
       pause(false);
@@ -64,7 +65,7 @@
   function play(){
     clearTimeout(timer);cancelAnimationFrame(frame);
     if(t===1)draw(0);
-    playing=true;base=performance.now()-t*ident.choice.ms/speed;
+    playing=true;ident.play?.(speed);base=performance.now()-t*ident.choice.ms/speed;
     renderState();frame=requestAnimationFrame(run);
   }
   function select(n,playNow=false,all=false){
@@ -101,7 +102,7 @@
     speed=speed===1?.5:1;
     get('speed').textContent=speed+'×';
     get('speed').setAttribute('aria-label',speed===1?'切换到半速播放':'切换到原速播放');
-    if(playing)base=performance.now()-t*ident.choice.ms/speed;
+    if(playing){base=performance.now()-t*ident.choice.ms/speed;ident.play?.(speed)}
   };
   function updateSize(){
     ident?.resize();
@@ -126,6 +127,6 @@
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
   const start=new URLSearchParams(location.search).get('intro');
-  select(choices.findIndex(o=>o.id===start)<0?6:choices.findIndex(o=>o.id===start));
+  select(Math.max(0,choices.findIndex(o=>o.id===start)));
   new ResizeObserver(updateSize).observe(host);
 })();

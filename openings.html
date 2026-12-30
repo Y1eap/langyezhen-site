@@ -7,10 +7,10 @@
   <meta name="robots" content="noindex">
   <title>朗夜帧 · 开场选片</title>
   <link rel="icon" href="assets/compact/emblem.webp">
-  <link rel="stylesheet" href="shutter.css">
-  <link rel="stylesheet" href="openings.css">
-  <script src="shutter.js" defer></script>
-  <script src="openings.js" defer></script>
+  <link rel="stylesheet" href="shutter.css?v=alloy1">
+  <link rel="stylesheet" href="openings.css?v=alloy1">
+  <script src="shutter.js?v=alloy1" defer></script>
+  <script src="openings.js?v=alloy1" defer></script>
 </head>
 <body>
 <header>
@@ -18,7 +18,7 @@
   <span class="tag">开场选片</span>
   <nav>
     <button id="all" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h14M3 10h9M3 15h6M14 13l7 4-7 4Z"/></svg><span>连播本组</span></button>
-    <a id="launch" href="index.html?intro=g" target="_blank" rel="noopener"><span>首页试看</span><svg viewBox="0 0 24 24"><path d="m6 18 12-12M6 6h12v12"/></svg></a>
+    <a id="launch" href="index.html?intro=o" target="_blank" rel="noopener"><span>首页试看</span><svg viewBox="0 0 24 24"><path d="m6 18 12-12M6 6h12v12"/></svg></a>
   </nav>
 </header>
 <main>
@@ -32,13 +32,13 @@
         <button id="play" aria-label="播放"><svg viewBox="0 0 24 24"><path id="action" d="M6 4 20 12 6 20Z"/></svg></button>
         <span id="elapsed">0.00</span>
         <input type="range" id="seek" aria-label="定位到开场中的任意一帧" min="0" max="1000" step="1" value="0">
-        <span id="duration">2.26</span>
+        <span id="duration">2.80</span>
         <button id="speed" aria-label="切换到半速播放">1×</button>
         <button id="large" aria-label="全屏观看"><svg viewBox="0 0 24 24"><path d="M5 10V5h5m4 0h5v5m0 4v5h-5m-4 0H5v-5"/></svg></button>
       </div>
     </div>
     <div class="description" aria-live="polite">
-      <h1><span id="badge">G</span><span id="title">棱光透镜</span></h1>
+      <h1><span id="badge">O</span><span id="title">合帧</span></h1>
       <p id="description"></p>
       <div id="refs"><span>设计参考</span></div>
     </div>
@@ -46,10 +46,10 @@
   <section class="takes" aria-label="选择开场版本">
     <div class="caption">
       <div class="groups" role="group" aria-label="选择开场分组">
-        <button data-group="new" aria-pressed="true">新增 <b>8</b></button>
+        <button data-group="new" aria-pressed="true">第二组 <b>9</b></button>
         <button data-group="first" aria-pressed="false">第一组 <b>6</b></button>
       </div>
-      <span id="position">01 / 08</span>
+      <span id="position">01 / 09</span>
     </div>
     <div id="list"></div>
     <div class="legend"><span><kbd>←</kbd><kbd>→</kbd> 切换</span><span><kbd>空格</kbd> 播放或暂停</span></div>

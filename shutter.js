@@ -3,6 +3,7 @@
 (()=>{
 'use strict';
 const choices=[
+  {id:'o',title:'合帧',en:'Assembly',ms:2800,cover:.475,desc:'光掠过银色外壳上的刻字，镜头拉远，三层切面合成朗夜帧标志。最后一帧落在首页可拖动的球体上。',refs:[['Awwwards · Opal Tadpole','https://www.awwwards.com/inspiration/show-don-t-tell-opal-tadpole'],['Awwwards · Oryzo AI','https://www.awwwards.com/inspiration/intro-transition-oryzo-ai-1']]},
   {id:'a',title:'水银涟漪',en:'Liquid silver',ms:2260,cover:.49,desc:'一滴银光落下，水面绕着字标起伏。最后一圈涟漪展开，露出整页。',refs:[['React Bits · Liquid Chrome','https://www.reactbits.dev/backgrounds/liquid-chrome'],['Awwwards · Amaterasu','https://www.awwwards.com/inspiration/mask-reveal-page-transition-amaterasu']]},
   {id:'b',title:'星尘聚字',en:'Particle type',ms:2470,cover:.435,desc:'光点从纵深汇成「朗夜帧」，再沿斜向轨迹散开，落到首页的粒子球上。',refs:[['React Bits · Particle Rays','https://www.reactbits.dev/backgrounds/particle-rays'],['MotionSites · Motion','https://motionsites.org/motion']]},
   {id:'c',title:'光幕开启',en:'Stage light',ms:2050,cover:.51,desc:'一道冷白色光线从中间点亮，照出品牌字标。上下光幕拉开，首页入场。',refs:[['Aceternity UI · Lamp','https://ui.aceternity.com/components/lamp-effect'],['Aceternity UI · SVG Mask','https://ui.aceternity.com/components/svg-mask-effect']]},
@@ -25,8 +26,129 @@ const smooth=t=>t*t*(3-2*t);
 const sm=(a,b,x)=>smooth(cap((x-a)/(b-a)));
 const out=(a,b,x)=>1-pow(1-cap((x-a)/(b-a)),3);
 const font='"PingFang SC","Microsoft YaHei","Noto Sans SC","Heiti SC",Arial,sans-serif';
+// The precision-machined mark is rendered offline. Native video decoding keeps
+// the heavy shader out of mobile browsers. The last camera move targets the live logo.
+function alloyShot(host,choice){
+  const layer=document.createElement('div');
+  layer.className='alloy-plate';
+  layer.setAttribute('aria-hidden','true');
+  const landing=!!host.closest('#shutter');
+  const bead=landing?document.getElementById('touch-core'):null;
+  const portrait=landing && innerWidth/innerHeight<.78;
+  const movie=landing && window.lyShot ? window.lyShot : document.createElement('video');
+  if(landing)delete window.lyShot;
+  const ratio=portrait?9/16:16/9;
+  const heightFraction=portrait?.370:.681;
+  movie.className='ly-ident';
+  movie.muted=true;movie.defaultMuted=true;movie.playsInline=true;
+  movie.preload='auto';movie.disablePictureInPicture=true;
+  movie.setAttribute('playsinline','');
+  movie.setAttribute('tabindex','-1');
+  if(!movie.getAttribute('src')){
+    movie.poster=portrait?'assets/alloy-portrait.webp':'assets/alloy-wide.webp';
+    movie.src=portrait?'media/alloy-portrait.mp4':'media/alloy-wide.mp4';
+  }
+  layer.append(movie);host.replaceChildren(layer);
+  const wipe=window.CSS?.supports('mask-image','linear-gradient(110deg, transparent, black)') && (!landing || bead);
+  const polish=document.createElement('div');
+  polish.className='metal-reflection';
+  if(wipe)layer.append(polish);
+  const duration=choice.ms/1000;
+  const html=document.documentElement;
+  let width,height,x,y,initial,mid,final,T=0,disposed=false,version=0,waiting=0,failed=false;
+  const ready=new Promise(resolve=>{
+    if(movie.readyState>=2||movie.error)return resolve();
+    movie.addEventListener('loadeddata',resolve,{once:true});
+    movie.addEventListener('error',resolve,{once:true});
+    movie.addEventListener('abort',resolve,{once:true});
+  });
+  function resize(){
+    const box=host.getBoundingClientRect();
+    width=max(1,box.width);height=max(1,box.height);
+    initial=max(height,width/ratio);
+    mid=min(height,width/(heightFraction*1.24));
+    // In the picker, the underlying 16:9 still is the real 1280 x 720 home page.
+    if(bead){
+      const target=bead.getBoundingClientRect();
+      x=target.left-box.left+target.width*.5;
+      y=target.top-box.top+target.height*.5;
+      final=target.width*.982/heightFraction;
+    }else if(landing){
+      x=width/2;y=height/2;final=mid*.8;
+    }else{
+      x=width*.715;y=height*.483;final=height*.795;
+    }
+    const diameter=final*heightFraction;
+    polish.style.width=polish.style.height=diameter+'px';
+    polish.style.left=x-diameter*.5+'px';
+    polish.style.top=y-diameter*.5+'px';
+    movie.width=round(height*ratio);movie.height=round(height);
+    movie.style.width=height*ratio+'px';movie.style.height=height+'px';
+    paint(T);
+  }
+  function paint(p){
+    T=cap(p);
+    const move=sm(.565,.791,T);
+    const h=mix(mix(initial,mid,sm(.24,.47,T)),final,move);
+    const tx=mix(width*.5,x,move)-height*ratio*.5,ty=mix(height*.5,y,move)-height*.5;
+    movie.style.transform='translate3d('+tx+'px,'+ty+'px,0) scale('+(h/height)+')';
+    if(wipe){
+      // Replace one material at a time beneath a narrow travelling softbox.
+      // The advancing plane meets the globe only after it reaches its target.
+      const size=heightFraction*final;
+      const anchor=.93969*x+.34202*y,full=.93969*width+.34202*height;
+      const front=anchor-.57*size,back=anchor+.57*size;
+      const advance=cap((T-.788)/.149);
+      const distance=T<.788?mix(-.11*size,front,sm(.695,.788,T)):
+        T<.937?mix(front,back,advance):mix(back,full+.11*size,sm(.937,.985,T));
+      layer.style.opacity=T<.985?'1':'0';
+      if(T>.695 && T<.985){
+        const feather=size*.054;
+        layer.style.maskImage='linear-gradient(110deg,transparent '+(distance-feather)+'px,#000 '+(distance+feather)+'px)';
+        polish.style.setProperty('--line',(distance-anchor+size*.64086)+'px');
+        polish.style.opacity=sm(.785,.813,T)*(1-sm(.91,.938,T));
+      }else{
+        layer.style.maskImage='none';
+        polish.style.opacity=0;
+      }
+    }else layer.style.opacity=1-sm(.806,.933,T);
+    if(landing){
+      // The typography follows the last turn of the mark, without moving the scroll position.
+      html.style.setProperty('--arrival',sm(.713,.901,T));
+      html.style.setProperty('--byline',sm(.757,.936,T));
+      html.style.setProperty('--controls',sm(.8,.982,T));
+    }
+  }
+  function seek(p){
+    const time=cap(p)*duration;
+    if(!movie.error&&abs(movie.currentTime-time)>.002)movie.currentTime=time;
+    paint(p);
+  }
+  function pause(){++version;movie.pause()}
+  function play(speed=1){
+    const v=++version;failed=false;waiting=performance.now();
+    movie.playbackRate=speed;
+    if(movie.ended||T===1)seek(0);
+    movie.play().catch(()=>{if(!disposed && version===v)failed=true});
+  }
+  function progress(){
+    if(failed||movie.error)return 1;
+    if(movie.ended)return 1;
+    if(!landing && movie.currentTime===0 && performance.now()-waiting>6000)return 1;
+    return cap(movie.currentTime/duration);
+  }
+  function destroy(){
+    disposed=true;pause();
+    movie.removeAttribute('src');movie.load();layer.remove();
+    if(landing)for(const name of ['--arrival','--byline','--controls'])html.style.removeProperty(name);
+  }
+  resize();
+  return {choice,canvas:movie,ready,seek,play,pause,progress,paint,resize,destroy};
+}
+
 function create(host,id){
   const choice=choices.find(v=>v.id===id)||choices[0];
+  if(choice.id==='o')return alloyShot(host,choice);
   const canvas=document.createElement('canvas');
   canvas.className='ly-ident';
   canvas.setAttribute('aria-hidden','true');
@@ -884,6 +1006,7 @@ function finish(){
   if(done)return;
   done=true;
   cancelAnimationFrame(raf);clearTimeout(timer);events.abort();
+  if(window.lyShot){window.lyShot.removeAttribute('src');window.lyShot.load();delete window.lyShot}
   player?.destroy();stage.remove();html.removeAttribute('data-opening');
   dispatchEvent(new Event('openingend'));
 }
@@ -896,10 +1019,12 @@ try{
   function tick(now){
     if(done)return;
     start??=now;
-    const p=cap((now-start)/player.choice.ms);
+    const p=player.progress?player.progress():cap((now-start)/player.choice.ms);
+    // A throttled connection must not hold the navigation behind a stalled clip.
+    if(player.progress && now-start>p*player.choice.ms+660)return finish();
     if(p>=1)return finish();
-    if(p>.72)stage.classList.add('out');
-    player.seek(p);
+    if(p>(player.progress ? .937 : .72))stage.classList.add('out');
+    if(player.paint)player.paint(p);else player.seek(p);
     raf=requestAnimationFrame(tick);
   }
   for(const name of ['click','touchstart'])stage.addEventListener(name,finish,{passive:true,signal});
@@ -907,7 +1032,11 @@ try{
   addEventListener('keydown',e=>{if(['Escape','Enter',' ','Tab','PageDown','ArrowDown'].includes(e.key)){if([' ','Enter'].includes(e.key))e.preventDefault();finish()}},{signal});
   addEventListener('resize',()=>player.resize(),{signal});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)finish()},{signal});
-  timer=setTimeout(finish,3490);
+  timer=setTimeout(finish,3560);
+  if(player.play){
+    player.play();
+    document.fonts?.ready.then(()=>{if(!done)player.resize()});
+  }
   if(['i','l'].includes(player.choice.id)){
     let wait;
     const begin=()=>{clearTimeout(wait);if(!done&&!raf)raf=requestAnimationFrame(tick)};

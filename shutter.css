@@ -10,3 +10,19 @@
 #shutter #skip-opening:hover{background:#f4f3fe;color:#14131d}
 #shutter.out{pointer-events:none}
 #shutter.out #skip-opening{opacity:0}
+
+/* The film and the live mark share a centre in their last frames. */
+.alloy-plate{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#060609;contain:strict}
+.alloy-plate video.ly-ident{inset:auto;left:0;top:0;max-width:none;max-height:none;will-change:transform;transform-origin:50% 50%;user-select:none}
+@media(prefers-reduced-motion:no-preference){
+ html[data-opening=o] #shutter:not(.playing) .intro-stage{background:#060609 url(assets/alloy-wide.webp) center/cover no-repeat}
+ html[data-opening=o] .academy:has(#shutter.playing) #main-title{opacity:var(--arrival,0);transform:translate3d(0,calc((1 - var(--arrival,0))*20px),0)}
+ html[data-opening=o] .academy:has(#shutter.playing) .intro-copy .blurb{opacity:var(--byline,0);transform:translate3d(0,calc((1 - var(--byline,0))*16px),0)}
+ html[data-opening=o] .academy:has(#shutter.playing) .intro-copy .actions{opacity:var(--controls,0);transform:translate3d(0,calc((1 - var(--controls,0))*12px),0)}
+ html[data-opening=o] .academy:has(#shutter.playing) #mast,html[data-opening=o] .academy:has(#shutter.playing) .scene-foot{opacity:var(--controls,0)}
+}
+@media(prefers-reduced-motion:no-preference) and (max-aspect-ratio:39/50){
+ html[data-opening=o] #shutter:not(.playing) .intro-stage{background-image:url(assets/alloy-portrait.webp)}
+}
+.metal-reflection{position:absolute;pointer-events:none;opacity:0;mix-blend-mode:screen;mask-image:radial-gradient(closest-side,#000 75%,#000c 94%,transparent);
+ background:linear-gradient(110deg,transparent calc(var(--line) - 13%),#c5baff38 calc(var(--line) - 4%),#fefaffd6 var(--line),#eadfff69 calc(var(--line) + 5%),#c2acff26 calc(var(--line) + 10%),transparent calc(var(--line) + 18%))}
