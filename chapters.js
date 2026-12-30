@@ -175,6 +175,14 @@
     drag={start:e.clientX,y:e.clientY,id:e.pointerId};
     el.setPointerCapture(e.pointerId);
   });
+  // A horizontal flick belongs to this carousel. Letting it start browser
+  // momentum here can consume the next tap on the consultation link.
+  deck.addEventListener('touchmove',e=>{
+    if(!drag||!e.cancelable||e.touches.length!==1)return;
+    const finger=e.touches[0];
+    const dx=Math.abs(finger.clientX-drag.start);
+    if(dx>9&&dx>Math.abs(finger.clientY-drag.y))e.preventDefault();
+  },{passive:false});
   deck.addEventListener('pointermove',e=>{
     if(!drag||e.pointerId!==drag.id)return;
     const dx=e.clientX-drag.start;
